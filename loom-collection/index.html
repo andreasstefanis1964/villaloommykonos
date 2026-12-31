@@ -25,6 +25,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);font-size:13px;gap:16px;
 @media(max-width:850px){.whatsapp{right:10px;bottom:12px;padding:11px}.whatsapp span{display:none}footer{padding-right:68px}.detail .row{padding-right:48px}#map .leaflet-control-attribution{margin-right:46px}}
 @media(max-width:850px){.whatsapp{position:absolute;top:17px;right:4%;bottom:auto;padding:9px;box-shadow:none}.whatsapp svg{width:24px;height:24px}header{padding-right:calc(4% + 50px)}.detail .row{padding-right:0}footer{padding-right:4%}}
 @media(max-width:420px){.brand svg{display:none}.actions{gap:4px}.brand{font-size:16px}.actions .btn{font-size:11px;padding:12px 8px}.brand small{font-size:7px}}
+header{background:white;height:104px}.brand{display:block;width:100px;height:96px;overflow:hidden}.brand img{width:128px;height:auto;display:block;margin:-9px 0 0 -14px}.lang select{padding:5px;font-size:15px}.forecast{text-align:center;background:#183744;color:white;padding:9px;font-size:13px;height:35px}.extra{border-top:1px solid var(--line);margin-top:52px;padding-top:38px}.extra h2{font-size:clamp(32px,3vw,48px);margin-bottom:26px}.amenities,.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.amenities div{display:flex;align-items:center;gap:14px}.amenities svg{height:27px;width:27px;color:#947040}.categories{justify-content:start;flex-wrap:wrap}.local p,.reviews+small{font-size:13px;color:#52636b}.local .maplist button{font:16px Arial;min-height:64px}.local .maplist small{margin:0 0 0 auto;white-space:nowrap}.local .maplist strong{color:#947040}.loom-pin.base{background:#956322;font-size:25px;line-height:34px}.reviews{padding:28px;background:#eeeae0;margin-bottom:16px}.reviews strong{font:38px Georgia}.reviews p{margin:6px 0}.reviews>p{border-left:1px solid #c3b693;padding-left:22px}
+@media(max-width:850px){header{height:84px}.brand{height:80px;width:84px}.brand img{width:106px;margin:-8px 0 0 -11px}.forecast+header~.whatsapp{top:56px}.whatsapp{top:21px}.amenities{grid-template-columns:1fr 1fr;font-size:13px;gap:20px 10px}.reviews{grid-template-columns:1fr}.categories{gap:12px;font-size:12px}.local .maplist{grid-template-columns:1fr}.local .maplist button{min-height:42px;padding:10px;font-size:14px}.extra{margin-top:32px;padding-top:26px}.lang select{font-size:13px}.amenities div{gap:9px}}
 </style>
 <header></header><main></main><footer></footer><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a><dialog></dialog>
 <script>
@@ -40,11 +42,11 @@ const paths={
  size:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 16l8-8'
 }
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
-const logo='<svg viewBox="0 0 64 58"><path d="M17 33a15 15 0 0 1 30 0"/>'+Array.from({length:15},(_,i)=>'<path transform="rotate('+(i*12-84)+' 32 33)" d="M32 14V'+(i%2?7:3)+'"/>').join('')+[35,42,49].map(y=>'<path d="M2 '+y+'q7 -5 15 0t15 0t15 0t15 0"/>').join('')+'</svg>'
+const logo='<img src="/logo.jpg" alt="Greece Confidential">'
 const link=(path,lang=gr)=>'/'+path+(lang?'?lang=el':'')
 const home=link('collection'), current=defaults.find(s=>url.pathname==='/'+s.slug)
 const book=t('Book now','Κράτηση'),about=t('About us','Η ομάδα μας'),contact=t('Contact','Επικοινωνία'),all=t('Our stays','Καταλύματα')
-$('header').innerHTML='<a class="brand" href="'+home+'">'+logo+'<span>GREECE<small>CONFIDENTIAL</small></span></a><nav><a href="'+home+'">'+all+'</a><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button></nav><div class="actions"><label class="lang">'+icon('globe')+'<select aria-label="Language" onchange="location.href=this.value"><option value="'+link(url.pathname.slice(1),false)+'">EN</option><option value="'+link(url.pathname.slice(1),true)+'" '+(gr?'selected':'')+'>EL</option></select></label><button class="btn" onclick="reserve(current)">'+book+' '+icon('up')+'</button></div>'
+$('header').innerHTML='<a class="brand" href="'+home+'">'+logo+'</a><nav><a href="'+home+'">'+all+'</a><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button></nav><div class="actions"><label class="lang"><select aria-label="Language" onchange="location.href=this.value"><option value="'+link(url.pathname.slice(1),false)+'">🇬🇧 EN</option><option value="'+link(url.pathname.slice(1),true)+'" '+(gr?'selected':'')+'>🇬🇷 EL</option></select></label><button class="btn" onclick="reserve(current)">'+book+' '+icon('up')+'</button></div>'
 $('footer').innerHTML='<span>© Greece Confidential</span><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button><a href="tel:+306944468151">+30 694 446 8151</a>'
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const pic=(s,i,w)=>'<img src="'+esc(s.photos[i])+'?w='+w+'&amp;fit=max&amp;auto=format" alt="'+esc(s.name)+' · '+(i+1)+'">'
@@ -128,16 +130,24 @@ function loadMap(){
  if(!window.L){$('#map').textContent=t('Choose a property to open Google Maps.','Επιλέξτε κατάλυμα για άνοιγμα στο Google Maps.');return}
  map=L.map('map',{scrollWheelZoom:false}).setView(coords[0],14)
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
- refreshMap(region)
+ if(current){
+ homeMarker=L.marker(coords[stayIndex],{title:current.name,zIndexOffset:1000,icon:L.divIcon({className:'loom-pin base',html:'⌂',iconSize:[38,38]})}).addTo(map).bindPopup(esc(current.name))
+ category(0)
+ }else refreshMap(region)
 }
+/*GUIDE*/
 if(current){
  const s=current
  document.title=s.name+' | Greece Confidential'
  $('main').innerHTML='<a class="back" href="'+home+'">← '+t('All stays','Όλα τα καταλύματα')+'</a><section class="detail"><div><div class="photo">'+pic(s,0,1600)+'<button aria-label="Previous" onclick="show(index-1)">←</button><button aria-label="Next" onclick="show(index+1)">→</button></div><div class="thumbs">'+s.photos.map((_,i)=>'<button onclick="show('+i+')" aria-pressed="'+(i===0)+'">'+pic(s,i,180)+'</button>').join('')+'</div></div><article>'+area(s)+'<h1>'+esc(s.name)+'</h1><div class="facts">'+stats(s)+'<b>·</b>'+s.rooms+t(s.rooms===1?' bedroom':' bedrooms',s.rooms===1?' υπνοδωμάτιο':' υπνοδωμάτια')+'</div><p>'+esc(t(s.description,s.descriptionEl))+'</p><p>Wi-Fi · '+t('Air conditioning · Kitchen','Κλιματισμός · Κουζίνα')+'</p><div class="row">'+directBookingLink(s)+'</div></article></section>'
+ guide()
+ weather()
  document.onkeydown=e=>{if(!dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))}
 }else{
  $('main').innerHTML='<div class="intro"><h1>'+t('The <i>Loom</i> Collection','Η συλλογή <i>Loom</i>')+'</h1><div class="filters">'+[t('All stays','Όλα'),t('Mykonos','Μύκονος'),t('Athens','Αθήνα')].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')+'</div></div><div class="grid"></div>'
  initHome()
+}
+{
  const css=document.createElement('link')
  css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.crossOrigin='anonymous';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';document.head.append(css)
  const script=document.createElement('script')
