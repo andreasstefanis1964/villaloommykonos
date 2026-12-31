@@ -1,6 +1,7 @@
-const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,area,areaEl,guests,size,rooms,booking,direct,"photos":gallery[].asset->url}'
-export default {async fetch(request){
+const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
+export default {async fetch(request,env={}){
  const u=new URL(request.url),host=u.hostname.replace(/^www\./,'')
+ if(u.pathname==='/version')return new Response(env.LOOM_TREE||'local',{headers:{'cache-control':'no-store'}})
  const match=fallback.find(s=>s.domain===host)
  if(match && ['/', '/index.html','/page1.html','/page6.html'].includes(u.pathname)){
   u.pathname='/'+match.slug
@@ -22,4 +23,3 @@ export default {async fetch(request){
  }catch(e){console.warn(e.message)}
  return new Response(template.replace('/*DATA*/null',()=>JSON.stringify(stays).replaceAll('<','\\u003c')), {headers:{'content-type':'text/html;charset=UTF-8','x-robots-tag':'noindex','cache-control':'public,max-age=60','x-loom-source':stays===fallback?'snapshot':'sanity'}})
 }}
-

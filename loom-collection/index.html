@@ -55,12 +55,12 @@ function info(phone=false){
  popup('<h2>'+(phone?contact:about)+'</h2><p>'+(phone?t('For enquiries about any of our four stays, call our reservations team.','Για πληροφορίες σχετικά με τα τέσσερα καταλύματα, καλέστε την ομάδα κρατήσεων.'):t('Greece Confidential brings together four private homes in Athens and Mykonos. We can help you choose between a stay in the city, a house in Chora or a few days by Ornos Beach.','Η Greece Confidential παρουσιάζει τέσσερα σπίτια στην Αθήνα και τη Μύκονο. Θα σας βοηθήσουμε να επιλέξετε ανάμεσα σε μια διαμονή στην πόλη, ένα σπίτι στη Χώρα ή λίγες ημέρες κοντά στην παραλία του Ορνού.'))+'</p><a class="btn" href="tel:+306944468151">+30 694 446 8151</a><a class="btn alt" href="https://greececonfidential.com/">Greece Confidential ↗</a>')
 }
 function reserve(s){
- if(!s){$("#availability").scrollIntoView({block:"center"});$("form input").focus({preventScroll:true});return}
+ if(!s){$("#availability").scrollIntoView({block:"center"});$("form input[type=date]").focus({preventScroll:true});return}
 
  popup('<h2>'+esc(s.name)+'</h2>'+directBookingLink(s))
 }
 function directBookingLink(s){
- return '<a class="btn" href="https://ibe.channex.io/'+encodeURIComponent(s.direct)+'?lang='+t('en','el')+'" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a>'
+ return '<a class="btn" href="https://book.roompanda.com/'+encodeURIComponent(s.slug)+'?adults=2" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a>'
 }
 function filter(n){
  refreshMap(n)
@@ -80,7 +80,7 @@ function show(i){
 }
 const panda='https://book.roompanda.com/c/loom-properties'
 function initHome(){
- $('main').insertAdjacentHTML('beforeend','<form class="searchbox" id="availability" target="_blank" rel="noopener" action="'+panda+'"><h3>'+t('Plan your stay','Η διαμονή σας')+'</h3><label>'+t('Check-in','Άφιξη')+'<input required type="date" name="checkin"></label><label>'+t('Check-out','Αναχώρηση')+'<input required type="date" name="checkout"></label><label>'+t('Adults','Ενήλικες')+'<select name="adults">'+[1,2,3,4,5,6].map(n=>'<option '+(n===2?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button class="btn">'+t('Check availability','Διαθεσιμότητα')+icon('up')+'</button></form><section class="places"><h2>'+t('Explore the map','Τα καταλύματα στον χάρτη')+'</h2><div class="atlas"><div class="maplist"></div><div id="map" aria-label="'+t('Interactive map','Διαδραστικός χάρτης')+'"></div></div></section>')
+ $('main').insertAdjacentHTML('beforeend','<form class="searchbox" id="availability" target="_blank" rel="noopener" action="'+panda+'"><input type="hidden" name="lang" value="'+t('en','el')+'"><h3>'+t('Plan your stay','Η διαμονή σας')+'</h3><label>'+t('Check-in','Άφιξη')+'<input required type="date" name="checkin"></label><label>'+t('Check-out','Αναχώρηση')+'<input required type="date" name="checkout"></label><label>'+t('Adults','Ενήλικες')+'<select name="adults">'+[1,2,3,4,5,6].map(n=>'<option '+(n===2?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button class="btn">'+t('Check availability','Διαθεσιμότητα')+icon('up')+'</button></form><section class="places"><h2>'+t('Explore the map','Τα καταλύματα στον χάρτη')+'</h2><div class="atlas"><div class="maplist"></div><div id="map" aria-label="'+t('Interactive map','Διαδραστικός χάρτης')+'"></div></div></section>')
  const {checkin,checkout}=$('form').elements
  const tomorrow=d=>new Date(Date.parse(d)+86400000).toISOString().slice(0,10)
  checkin.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens'}).format(new Date())
