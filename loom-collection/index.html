@@ -56,7 +56,7 @@ function reserve(s){
  popup('<h2>'+esc(s.name)+'</h2>'+bookingLinks(s))
 }
 function bookingLinks(s){
- return '<a class="btn" href="https://ibe.channex.io/'+encodeURIComponent(s.direct)+'?lang='+t('en','el')+'" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.booking.com/hotel/gr/'+encodeURIComponent(s.booking)+'.'+t('en-gb','el')+'.html">Booking.com '+icon('up')+'</a>'
+ return '<a class="btn" href="https://ibe.channex.io/'+encodeURIComponent(s.direct)+'?lang='+t('en','el')+'" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a>'
 }
 function filter(n){
  document.querySelectorAll('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
