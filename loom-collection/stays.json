@@ -23,7 +23,9 @@
     "detailsEl": "Στο καθιστικό, τα ξύλινα δοκάρια και οι χτιστοί καναπέδες θυμίζουν την παραδοσιακή αρχιτεκτονική της Μυκόνου. Η κουζίνα εξυπηρετεί όσους θέλουν να ετοιμάσουν πρωινό στο σπίτι, ενώ τα δύο μπάνια κάνουν πιο εύκολη τη διαμονή μιας παρέας ή μιας οικογένειας.\n\nΟι ανεμόμυλοι και τα μαγαζιά της Χώρας βρίσκονται σε μικρή απόσταση με τα πόδια. Για τις εξορμήσεις στις παραλίες, θα βρείτε κοντά στάσεις λεωφορείων και ταξί. Το απόγευμα, ανεβείτε στην ταράτσα για να δείτε τα λευκά σπίτια της Χώρας από ψηλά.",
     "details": "Timber beams and built-in sofas give the living room the feel of a traditional Mykonian home. Make breakfast in the kitchen before heading out for the day. Two bathrooms make mornings a little easier for families and friends sharing the villa.\n\nThe windmills and the shops of Chora are a short walk away. Nearby buses and taxis make it easy to leave town for a day at the beach. Come back in the afternoon to look out over the whitewashed rooftops from your private terrace.",
     "licenseNumber": "1148279",
-    "destination": "mykonos"
+    "destination": "mykonos",
+    "philosophyEl": "Μαζί στη Χώρα\nΤο κυκλαδίτικο σπίτι φέρνει την παρέα κοντά. Το πρωί δίνετε ραντεβού στα στενά της Χώρας και το βράδυ ξανασμίγετε στη δική σας ταράτσα, πάνω από τις λευκές στέγες.",
+    "philosophy": "Together in Chora\nThis Cycladic home is made for gathering. Meet in the lanes of Mykonos Town in the morning and come together again at dusk on your private terrace above the whitewashed rooftops."
   },
   {
     "slug": "loom-suite-ornos",
@@ -48,7 +50,9 @@
     "detailsEl": "Το ξύλο, οι πλεκτές λεπτομέρειες και οι αποχρώσεις της άμμου δίνουν τον τόνο στα δύο υπνοδωμάτια. Στον ενιαίο χώρο, η κουζίνα και η τραπεζαρία ανοίγουν προς το καθιστικό, ώστε να μπορείτε να μαγειρεύετε και να περνάτε χρόνο μαζί.\n\nΣτον Όρνο μπορείτε να κινηθείτε με τα πόδια από το σπίτι μέχρι τις ταβέρνες της παραλίας. Για να αλλάξετε παραστάσεις, περπατήστε ως τον γειτονικό κόλπο του Κόρφου ή πάρτε το λεωφορείο για τη Χώρα.",
     "details": "Natural wood, woven details and sandy tones carry through both bedrooms. The open kitchen and dining area share a room with the lounge, so whoever is cooking can still be part of the conversation.\n\nWalk from the house to the waterfront tavernas in Ornos. For a change of scene, explore the neighbouring bay of Korfos or catch a bus into Mykonos Town.",
     "licenseNumber": "1327343",
-    "destination": "mykonos"
+    "destination": "mykonos",
+    "philosophyEl": "Στον ρυθμό της θάλασσας\nΣτον Ορνό, η μέρα αρχίζει με καφέ στο μπαλκόνι και μια μικρή βόλτα ως την παραλία. Το ξύλο και οι αποχρώσεις της άμμου φέρνουν λίγη από την ακτή μέσα στο σπίτι.",
+    "philosophy": "Life by the sea\nIn Ornos, the day starts with coffee on the balcony and a short stroll to the beach. Natural wood and sandy tones bring a little of the shoreline indoors."
   },
   {
     "slug": "loom-suite-downtown-athens",
@@ -73,7 +77,9 @@
     "detailsEl": "Το στούντιο συνδυάζει τον χώρο ύπνου και το καθιστικό σε ένα δωμάτιο, με ξύλινες επιφάνειες και απαλό φωτισμό. Η κουζίνα διαθέτει καφετιέρα, φούρνο και φούρνο μικροκυμάτων. Στο κτίριο υπάρχει ανελκυστήρας.\n\nΑπό το Παγκράτι μπορείτε να περπατήσετε προς το Καλλιμάρμαρο και να συνεχίσετε μέσα από τον Εθνικό Κήπο μέχρι το Σύνταγμα. Στην επιστροφή, στα στενά γύρω από τη Χείρωνος θα βρείτε μικρά μπαρ και εστιατόρια για το βράδυ.",
     "details": "The sleeping and sitting areas share one open room with warm wood finishes and soft lighting. A coffee machine, oven and microwave make it easy to eat in, and there is a lift in the building.\n\nFrom Pangrati, walk to the Panathenaic Stadium and continue through the National Garden to Syntagma Square. On your way back, explore the small bars and neighbourhood restaurants tucked into the streets around Chironos.",
     "licenseNumber": "00001973511",
-    "destination": "athens"
+    "destination": "athens",
+    "philosophyEl": "Το Παγκράτι για δύο\nΈνα σπίτι για δύο που θέλουν να γνωρίσουν την Αθήνα μέσα από την καθημερινή ζωή της γειτονιάς. Διαλέξτε το αγαπημένο σας καφέ, περπατήστε ως το Καλλιμάρμαρο και γυρίστε στο ήσυχο στενό της Χείρωνος.",
+    "philosophy": "Pangrati for two\nA home for two who like to get to know a city one neighbourhood at a time. Find your favourite café, walk to the Panathenaic Stadium and return to quiet Chironos Street."
   },
   {
     "slug": "acropolis-loom-suite",
@@ -99,6 +105,8 @@
     "detailsEl": "Στο φωτεινό καθιστικό, οι φυσικές αποχρώσεις του ξύλου συνδυάζονται με πινελιές τερακότας. Η τραπεζαρία δίπλα στην κουζίνα προσφέρεται για κοινά γεύματα. Τα δύο ξεχωριστά υπνοδωμάτια και τα δύο μπάνια εξυπηρετούν ιδιαίτερα δύο ζευγάρια ή μια οικογένεια.\n\nΑπό την οδό Παρθενώνος μπορείτε να κατευθυνθείτε προς τη Διονυσίου Αρεοπαγίτου και να ακολουθήσετε τον πεζόδρομο ως το Ηρώδειο. Ο σταθμός του μετρό Ακρόπολη συνδέει τη γειτονιά με το υπόλοιπο κέντρο της Αθήνας.",
     "details": "Warm wood and touches of terracotta frame a bright living room. The dining table sits beside the kitchen, with room to share a meal. Two separate bedrooms and two bathrooms work particularly well for two couples or a family.\n\nFrom Parthenonos Street, head to Dionysiou Areopagitou and follow the pedestrian promenade to the Odeon of Herodes Atticus. The nearby Acropoli metro station connects the neighbourhood with the rest of central Athens.",
     "licenseNumber": "00003078918",
-    "destination": "athens"
+    "destination": "athens",
+    "philosophyEl": "Μια ανάσα από την Ακρόπολη\nΜετά τη βόλτα στη Διονυσίου Αρεοπαγίτου, η μέρα συνεχίζεται γύρω από το τραπέζι. Δύο ξεχωριστά υπνοδωμάτια αφήνουν χώρο και για λίγη ησυχία, δίπλα στην ιστορική Αθήνα.",
+    "philosophy": "At the foot of the Acropolis\nAfter a walk along Dionysiou Areopagitou, settle in for a shared meal around the dining table. Two separate bedrooms give everyone a little privacy in the heart of historic Athens."
   }
 ]

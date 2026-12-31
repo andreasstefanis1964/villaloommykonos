@@ -74,7 +74,7 @@ async function availability(u){
   return respond(parseAvailability(await res.text(),checkin,checkout,adults))
  }catch(e){console.warn(e.message);return respond({},503)}
 }
-const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,details,detailsEl,licenseNumber,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
+const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,details,detailsEl,philosophy,philosophyEl,licenseNumber,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
 export default {async fetch(request,env={}){
  const u=new URL(request.url),host=u.hostname.replace(/^www\./,'')
  if(u.pathname==='/contact')return contactMessage(request,env)
