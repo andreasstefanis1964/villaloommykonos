@@ -33,10 +33,7 @@ async function contactMessage(request,env){
  }catch(e){console.warn('Contact delivery',e.code||'unavailable');return reply(503)}
 }
 // Read only the dated public collection results. Unknown markup is never a vacancy.
-function parseAvailability(html,checkin,checkout,adults){
- const body=html.split('<body')[1]?.split('<script')[0]||''
- const plain=x=>x.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
- const [summary,...cards]=body.split('<div id="prop-')
+function dateLabel(checkin,checkout){
  const start=new Date(checkin),end=new Date(checkout)
  const nights=(end-start)/86400000
  const fmt=(d,key)=>d.toLocaleString('en-US',{[key]:'short',timeZone:'UTC'})
@@ -44,7 +41,35 @@ function parseAvailability(html,checkin,checkout,adults){
  const month=d=>' '+fmt(d,'month')
  const year=d=>' '+d.getUTCFullYear()
  const arrive=day(start)+(checkin.slice(0,7)===checkout.slice(0,7)?'':month(start))+(year(start)===year(end)?'':year(start))
- const expected=arrive+' – '+day(end)+month(end)+year(end)+' · '+nights+' night'+(nights===1?'':'s')+' · '+adults+' adult'+(adults==='1'?'':'s')
+ return {range:arrive+' – '+day(end)+month(end)+year(end),duration:nights+' night'+(nights===1?'':'s')}
+}
+const roomIds={
+ 'loom-suite-ornos':'84485459-bb05-443b-a092-056da8c1f8a0',
+ 'villa-loom-mykonos':'56248ecc-2000-4d45-8fbe-4021105b6db8',
+ 'loom-suite-downtown-athens':'e692b560-40c5-4e98-8117-2cfc1b3e40c7',
+ 'acropolis-loom-suite':'43003763-708c-4587-9436-e41430dfb911'
+}
+const plain=x=>x.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
+function parseQuote(html,stay,checkin,checkout,adults){
+ const {range,duration}=dateLabel(checkin,checkout)
+ const body=(html.split('<body')[1]||'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+ const content=plain(body).replace(/Sept /g,'Sep ')
+ if(!content.includes(stay.name)||!content.includes('Choose your rate '+duration+' · '+range+' Guests Adults − '+adults+' +'))return null
+ const total=content.match(/Total · (\d+ nights?) €((?:\d{1,3}(?:,\d{3})+|\d+))\.(\d{2}) Add to your stay/)
+ if(!total||total[1]!==duration)return null
+ const cents=Number(total[2].replaceAll(',','')+total[3])
+ const selected=body.split('<button ').map(x=>x.split('</button>')[0]).filter(x=>x.includes('background:var(--accent-soft)')&&x.includes('per night'))
+ if(selected.length!==1||!Number.isSafeInteger(cents)||cents<=0)return null
+ const label=plain(selected[0].slice(selected[0].indexOf('>')+1))
+ const rate=label.split(' €')[0]
+ if(!rate||rate.length>60)return null
+ return {cents,rate,nonRefundable:label.includes('non-refundable')}
+}
+function parseAvailability(html,checkin,checkout,adults){
+ const body=html.split('<body')[1]?.split('<script')[0]||''
+ const [summary,...cards]=body.split('<div id="prop-')
+ const {range,duration}=dateLabel(checkin,checkout)
+ const expected=range+' · '+duration+' · '+adults+' adult'+(adults==='1'?'':'s')
  const header=plain(summary).replace(/Sept /g,'Sep ')
  if(!header.includes(expected+' Edit dates')||cards.length!==fallback.length)throw Error('Search not confirmed')
  const states={}
@@ -71,7 +96,16 @@ async function availability(u){
   const params=new URLSearchParams({lang:'en',checkin,checkout,adults})
   const res=await fetch('https://book.roompanda.com/c/loom-properties?'+params,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(9000)})
   if(!res.ok)throw Error('Room Panda '+res.status)
-  return respond(parseAvailability(await res.text(),checkin,checkout,adults))
+  const states=parseAvailability(await res.text(),checkin,checkout,adults)
+  const stay=fallback.find(s=>s.slug===u.searchParams.get('quote'))
+  if(stay&&states[stay.slug]&&roomIds[stay.slug]){
+   try{
+    params.set('currency','EUR')
+    const room=await fetch('https://book.roompanda.com/'+stay.slug+'/rooms/'+roomIds[stay.slug]+'?'+params,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(6000)})
+    if(room.ok)states.quote=parseQuote(await room.text(),stay,checkin,checkout,adults)
+   }catch{states.quote=null}
+  }
+  return respond(states)
  }catch(e){console.warn(e.message);return respond({},503)}
 }
 const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,details,detailsEl,philosophy,philosophyEl,licenseNumber,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
