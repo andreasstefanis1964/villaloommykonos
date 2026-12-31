@@ -53,9 +53,9 @@ function info(phone=false){
 }
 function reserve(s){
  if(!s)return popup('<h2>'+t('Choose your stay','Επιλέξτε κατάλυμα')+'</h2>'+defaults.map((v,i)=>'<button class="choice" onclick="reserve(defaults['+i+'])">'+pic(v,0,180)+esc(v.name)+icon('arrow')+'</button>').join(''))
- popup('<h2>'+esc(s.name)+'</h2>'+bookingLinks(s))
+ popup('<h2>'+esc(s.name)+'</h2>'+directBookingLink(s))
 }
-function bookingLinks(s){
+function directBookingLink(s){
  return '<a class="btn" href="https://ibe.channex.io/'+encodeURIComponent(s.direct)+'?lang='+t('en','el')+'" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a>'
 }
 function filter(n){
@@ -76,7 +76,7 @@ function show(i){
 if(current){
  const s=current
  document.title=s.name+' | Greece Confidential'
- $('main').innerHTML='<a class="back" href="'+home+'">← '+t('All stays','Όλα τα καταλύματα')+'</a><section class="detail"><div><div class="photo">'+pic(s,0,1600)+'<button aria-label="Previous" onclick="show(index-1)">←</button><button aria-label="Next" onclick="show(index+1)">→</button></div><div class="thumbs">'+s.photos.map((_,i)=>'<button onclick="show('+i+')" aria-pressed="'+(i===0)+'">'+pic(s,i,180)+'</button>').join('')+'</div></div><article>'+area(s)+'<h1>'+esc(s.name)+'</h1><div class="facts">'+stats(s)+'<b>·</b>'+s.rooms+t(s.rooms===1?' bedroom':' bedrooms',s.rooms===1?' υπνοδωμάτιο':' υπνοδωμάτια')+'</div><p>'+esc(t(s.description,s.descriptionEl))+'</p><p>Wi-Fi · '+t('Air conditioning · Kitchen','Κλιματισμός · Κουζίνα')+'</p><div class="row">'+bookingLinks(s)+'</div></article></section>'
+ $('main').innerHTML='<a class="back" href="'+home+'">← '+t('All stays','Όλα τα καταλύματα')+'</a><section class="detail"><div><div class="photo">'+pic(s,0,1600)+'<button aria-label="Previous" onclick="show(index-1)">←</button><button aria-label="Next" onclick="show(index+1)">→</button></div><div class="thumbs">'+s.photos.map((_,i)=>'<button onclick="show('+i+')" aria-pressed="'+(i===0)+'">'+pic(s,i,180)+'</button>').join('')+'</div></div><article>'+area(s)+'<h1>'+esc(s.name)+'</h1><div class="facts">'+stats(s)+'<b>·</b>'+s.rooms+t(s.rooms===1?' bedroom':' bedrooms',s.rooms===1?' υπνοδωμάτιο':' υπνοδωμάτια')+'</div><p>'+esc(t(s.description,s.descriptionEl))+'</p><p>Wi-Fi · '+t('Air conditioning · Kitchen','Κλιματισμός · Κουζίνα')+'</p><div class="row">'+directBookingLink(s)+'</div></article></section>'
  document.onkeydown=e=>{if(!dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))}
 }else{
  $('main').innerHTML='<div class="intro"><h1>'+t('The <i>Loom</i> Collection','Η συλλογή <i>Loom</i>')+'</h1><div class="filters">'+[t('All stays','Όλα'),t('Mykonos','Μύκονος'),t('Athens','Αθήνα')].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')+'</div></div><div class="grid"></div>'
