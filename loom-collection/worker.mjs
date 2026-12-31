@@ -19,6 +19,7 @@ export default {async fetch(request,env={}){
    return response
   }catch(e){console.warn(e.message);return Response.json([],{status:503})}
  }
+ if(u.pathname==='/snapshot')return new Response(env.LOOM_SNAPSHOT||'local',{headers:{'cache-control':'no-store'}})
  const match=fallback.find(s=>s.domain===host)
  if(match && ['/', '/index.html','/page1.html','/page6.html'].includes(u.pathname)){
   u.pathname='/'+match.slug
