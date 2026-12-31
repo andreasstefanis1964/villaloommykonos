@@ -49,6 +49,8 @@ dialog{background:var(--paper)}.reviews>p{border-color:var(--accent)}
 .detail .licence{font-size:13px;margin:17px 0 0;color:var(--ink)}.licence strong{font-variant-numeric:tabular-nums;letter-spacing:.055em;margin-left:5px}.quick{gap:10px 20px}
 .story{display:grid;grid-template-columns:32% 1fr;gap:6%}.story p{font-size:17px;max-width:75ch;margin:0 0 16px}.story p:last-child{margin:0}.alternative>a{display:grid;grid-template-columns:42% 1fr;background:var(--tint);overflow:hidden}.alternative img{width:100%;height:100%;max-height:430px;object-fit:cover;transition:filter .25s}.alternative>a:hover img{filter:brightness(.91)}.alternative>a>div{align-self:center;padding:clamp(24px,3vw,52px)}.alternative h3{margin:12px 0;font-size:clamp(30px,3vw,50px)}.alternative .facts{border-color:var(--line)}.alternative p{max-width:62ch}.viewstay{display:inline-flex;align-items:center;gap:14px;border-bottom:1px solid var(--accent);padding-bottom:5px}.alternative>a:hover .viewstay{color:var(--accent)}
 @media(max-width:850px){.story,.alternative>a{display:block}.story p{font-size:15px}.alternative img{height:clamp(195px,52vw,320px)}.quick{gap:10px 14px;font-size:13px}}
+#dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#dates label{font-size:13px;min-width:0}#dates input,#dates select{display:block;width:100%;min-width:0;height:46px;color:var(--ink);background:#fff;border:1px solid var(--line);margin-top:7px;padding:6px;font-size:15px}#dates button{margin:0;align-self:end;min-height:46px;padding:10px}#dates button:disabled{opacity:.55}#result:not(:empty){border-top:1px solid var(--line);margin-top:20px;padding-top:18px;line-height:1.55}.suggestion{background:var(--tint);display:flex;align-items:center;gap:12px;padding:10px;font-size:13px}.suggestion img{width:75px;height:68px;object-fit:cover}.suggestion strong{font:20px Georgia}.staybook h2{font-size:32px}.staybook p{margin:12px 0 6px;font-weight:bold;color:var(--ink)}
+@media(max-width:520px){dialog:has(.staybook){padding:32px 16px 18px}#dates{gap:10px}#dates input{font-size:13px;padding:2px}#dates button{font-size:12px;padding:6px}.staybook h2{font-size:28px}.suggestion strong{font-size:17px}}
 </style>
 <div class="mast"><header></header><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a></div><main></main><footer></footer><dialog></dialog>
 <script>
@@ -82,13 +84,68 @@ dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.clos
 function info(phone=false){
  popup('<h2>'+(phone?contact:about)+'</h2><p>'+(phone?t('For enquiries about any of our four stays, call our reservations team.','Για πληροφορίες σχετικά με τα τέσσερα καταλύματα, καλέστε την ομάδα κρατήσεων.'):t('Greece Confidential brings together four private homes in Athens and Mykonos. We can help you choose between a stay in the city, a house in Chora or a few days by Ornos Beach.','Η Greece Confidential παρουσιάζει τέσσερα σπίτια στην Αθήνα και τη Μύκονο. Θα σας βοηθήσουμε να επιλέξετε ανάμεσα σε μια διαμονή στην πόλη, ένα σπίτι στη Χώρα ή λίγες ημέρες κοντά στην παραλία του Ορνού.'))+'</p><a class="btn" href="tel:+306944468151">+30 694 446 8151</a><a class="btn alt" href="https://greececonfidential.com/">Greece Confidential ↗</a>')
 }
+const searchValues={adults:'2',checkin:'',checkout:''}
 function reserve(s){
  if(!s){$("#availability").scrollIntoView({block:"center"});$("form input[type=date]").focus({preventScroll:true});return}
-
- popup('<h2>'+esc(s.name)+'</h2>'+directBookingLink(s))
+ const search=t('Check availability','Έλεγχος διαθεσιμότητας')
+ popup('<div class="staybook"><h2>'+esc(s.name)+'</h2><form id="dates"><label>'+t('Check-in','Άφιξη')+'<input name="checkin" type="date" required></label><label>'+t('Check-out','Αναχώρηση')+'<input name="checkout" type="date" required></label><label>'+t('Adults','Ενήλικες')+'<select name="adults">'+Array.from({length:6},(_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></label><button class="btn">'+search+'</button></form><div role="status" id="result"></div></div>')
+ const form=$('#dates'),result=$('#result'),submit=form.querySelector('button')
+ const {checkin,checkout,adults}=form.elements
+ for(const [k,v] of Object.entries(searchValues))form.elements[k].value=v
+ checkin.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens'}).format(new Date())
+ let request
+ function resetResult(){
+  request?.abort()
+  result.innerHTML=''
+  submit.disabled=false
+  checkout.min=new Date(Date.parse(checkin.value||checkin.min)+86400000).toISOString().slice(0,10)
+  if(checkout.value<checkout.min)checkout.value=''
+  Object.assign(searchValues,Object.fromEntries(new FormData(form)))
+ }
+ resetResult()
+ form.oninput=resetResult
+ form.onchange=resetResult
+ dialog.addEventListener('close',()=>request?.abort(),{once:true})
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  resetResult()
+  const controller=request=new AbortController()
+  const params=new URLSearchParams({...searchValues,lang:t('en','el')})
+  const party=Number(adults.value)
+  const other=defaults.find(x=>x.destination===s.destination&&x.slug!==s.slug)
+  const go=(href,label)=>'<a class="btn" target="_blank" rel="noopener" href="'+esc(href+'?'+params)+'">'+label+icon('up')+'</a>'
+  const proceed=x=>go('https://book.roompanda.com/'+encodeURIComponent(x.slug),t('Continue to Room Panda','Συνέχεια στη Room Panda'))
+  const capacity=party>s.guests
+  const reason=capacity?t('This property sleeps up to '+s.guests+'.','Το κατάλυμα φιλοξενεί έως '+s.guests+' άτομα.'):t('This property is unavailable for your dates.','Το κατάλυμα δεν είναι διαθέσιμο για αυτές τις ημερομηνίες.')
+  if(capacity&&party>other.guests){
+   result.textContent=t('Neither property can accommodate this group. Please contact us.','Κανένα από τα δύο καταλύματα δεν έχει την απαιτούμενη χωρητικότητα. Επικοινωνήστε μαζί μας.')
+   return
+  }
+  submit.disabled=true
+  result.textContent=t('Checking Room Panda…','Έλεγχος στη Room Panda…')
+  try{
+   const res=await fetch('/availability?'+params,{signal:controller.signal,cache:'no-store'})
+   if(!res.ok)throw Error()
+   const states=await res.json()
+   if(controller.signal.aborted)return
+   if(typeof states[s.slug]!=='boolean'||typeof states[other.slug]!=='boolean')throw Error()
+   if(!capacity&&states[s.slug]){
+    result.innerHTML='<b>'+t('Available for your dates','Διαθέσιμο για τις ημερομηνίες σας')+'</b>'+proceed(s)
+   }else if(party<=other.guests&&states[other.slug]){
+    result.innerHTML=reason+'<p>'+t('Available for the same dates','Διαθέσιμο για τις ίδιες ημερομηνίες')+'</p><div class="suggestion">'+pic(other,0,240)+'<div><strong>'+esc(other.name)+'</strong><br>'+esc(t(other.area,other.areaEl))+' · '+other.guests+t(' guests',' άτομα')+'</div></div>'+proceed(other)
+   }else{
+    result.textContent=reason+' '+(party>other.guests?t('The other property sleeps up to '+other.guests+'.','Το άλλο κατάλυμα φιλοξενεί έως '+other.guests+' άτομα.'):t('No other stay is available in this destination.','Δεν υπάρχει άλλο διαθέσιμο κατάλυμα στον ίδιο προορισμό.'))+' '+t('Try different dates.','Δοκιμάστε άλλες ημερομηνίες.')
+   }
+  }catch{
+   if(controller.signal.aborted)return
+   result.innerHTML=t('Availability could not be confirmed here. Check directly on Room Panda.','Δεν μπορέσαμε να επιβεβαιώσουμε τη διαθεσιμότητα. Ελέγξτε απευθείας στη Room Panda.')+go(panda,t('View all stays','Όλα τα καταλύματα'))
+  }finally{
+   if(!controller.signal.aborted){submit.disabled=false;result.scrollIntoView({block:'nearest'})}
+  }
+ }
 }
-function directBookingLink(s){
- return '<a class="btn" href="https://book.roompanda.com/'+encodeURIComponent(s.slug)+'?adults=2" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a>'
+function directBookingLink(){
+ return '<button class="btn" onclick="reserve(current)">'+t('Book direct','Απευθείας κράτηση')+icon('arrow')+'</button>'
 }
 function filter(n){
  refreshMap(n)
