@@ -52,14 +52,22 @@ dialog{background:var(--paper)}.reviews>p{border-color:var(--accent)}
 #dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#dates label{font-size:13px;min-width:0}#dates input,#dates select{display:block;width:100%;min-width:0;height:46px;color:var(--ink);background:#fff;border:1px solid var(--line);margin-top:7px;padding:6px;font-size:15px}#dates button{margin:0;align-self:end;min-height:46px;padding:10px}#dates button:disabled{opacity:.55}#result:not(:empty){border-top:1px solid var(--line);margin-top:20px;padding-top:18px;line-height:1.55}.suggestion{background:var(--tint);display:flex;align-items:center;gap:12px;padding:10px;font-size:13px}.suggestion img{width:75px;height:68px;object-fit:cover}.suggestion strong{font:20px Georgia}.staybook h2{font-size:32px}.staybook p{margin:12px 0 6px;font-weight:bold;color:var(--ink)}
 @media(max-width:520px){dialog:has(.staybook){padding:32px 16px 18px}#dates{gap:10px}#dates input{font-size:13px;padding:2px}#dates button{font-size:12px;padding:6px}.staybook h2{font-size:28px}.suggestion strong{font-size:17px}}
 .routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.routes>div{display:flex;flex-direction:column;align-items:flex-start;background:var(--tint);padding:clamp(20px,2.1vw,38px)}.routes svg{color:var(--accent);height:30px;width:30px;margin-bottom:16px}.routes h3{font-size:30px}.routes a{margin-top:auto}.schedules{display:flex;gap:14px 26px;flex-wrap:wrap;margin-top:24px}#arrival a{font-size:14px;border-bottom:1px solid var(--accent);padding-bottom:4px}#arrival a:hover{color:var(--accent)}@media(max-width:850px){.routes{grid-template-columns:1fr}.routes h3{font-size:26px}}
+#contact{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:center;margin-top:64px;background:var(--tint);padding:56px max(4%,(100% - 1800px)/2);outline:none}#contact h2{font-size:clamp(35px,3.8vw,60px);margin:14px 0 20px}#contact .eyebrow{color:var(--accent)}#contact address{display:grid;grid-template-columns:1fr 1.25fr;gap:26px 18px;font-style:normal}#contact address a{display:flex;align-items:center;gap:14px;min-height:48px;overflow-wrap:anywhere}#contact small{display:block;color:var(--accent);font-size:13px;margin-bottom:6px}#contact svg{width:24px;height:24px;color:var(--accent)}#contact a:hover,nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.official{font-size:14px}footer{margin-top:0}.contactMobile{display:none}
+@media(max-width:950px){#contact{grid-template-columns:1fr;gap:30px;padding:34px 5%}#contact h2{margin:8px 0 12px}}
+@media(max-width:800px){.contactMobile{display:grid;width:36px;height:42px;place-items:center}.actions .contactMobile svg{display:block;width:22px;height:22px}}
+@media(max-width:590px){#contact address{grid-template-columns:1fr;gap:16px}#contact{margin-top:36px}#contact address a{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:375px){.contactMobile{width:27px}.lang select{padding:0}}
 </style>
-<div class="mast"><header></header><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a></div><main></main><footer></footer><dialog></dialog>
+<div class="mast"><header></header><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a></div><main></main><section id="contact" aria-labelledby="contactTitle" tabindex="-1"></section><footer></footer><dialog></dialog>
 <script>
 const defaults=/*DATA*/null;
 const $=q=>document.querySelector(q), dialog=$('dialog'), url=new URL(location.href)
 const gr=url.searchParams.get('lang')==='el', t=(en,el)=>gr?el:en
 document.documentElement.lang=t('en','el')
 const paths={
+ phone:'M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1C10 20 4 14 3 6q-1-3 1-3Z',
+ mail:'M2 5h20v14H2zM2 5l10 8L22 5',
+ chat:'M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11Z',
  pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  arrow:'M3 12h17m-7-7 7 7-7 7',up:'M5 19 19 5M6 5h13v13',
  people:'M12 21v-2a5 5 0 0 0-10 0v2M10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M15 4a3.5 3.5 0 1 1 0 7m0 3q7 0 7 7',
@@ -71,9 +79,18 @@ const logo='<img src="/logo.jpg" alt="Greece Confidential">'
 const link=(path,lang=gr)=>'/'+path+(lang?'?lang=el':'')
 const home=link('collection'), current=defaults.find(s=>url.pathname==='/'+s.slug)
 const book=t('Book now','Κράτηση'),about=t('About us','Η ομάδα μας'),contact=t('Contact','Επικοινωνία'),all=t('Our stays','Καταλύματα')
-$('header').innerHTML='<a class="brand" href="'+home+'">'+logo+'</a><nav><a href="'+home+'">'+all+'</a><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button></nav><div class="actions"><label class="lang"><select aria-label="Language" onchange="location.href=this.value"><option value="'+link(url.pathname.slice(1),false)+'">🇬🇧 EN</option><option value="'+link(url.pathname.slice(1),true)+'" '+(gr?'selected':'')+'>🇬🇷 EL</option></select></label><button class="btn" onclick="reserve(current)">'+book+' '+icon('up')+'</button></div>'
-$('footer').innerHTML='<span>© Greece Confidential</span><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button><a href="tel:+306944468151">+30 694 446 8151</a>'
+$('header').innerHTML='<a class="brand" href="'+home+'">'+logo+'</a><nav><a href="'+home+'">'+all+'</a><button onclick="info()">'+about+'</button><a href="#contact">'+contact+'</a></nav><div class="actions"><a class="contactMobile" href="#contact" aria-label="'+contact+'">'+icon('mail')+'</a><label class="lang"><select aria-label="Language" onchange="location.href=this.value"><option value="'+link(url.pathname.slice(1),false)+'">🇬🇧 EN</option><option value="'+link(url.pathname.slice(1),true)+'" '+(gr?'selected':'')+'>🇬🇷 EL</option></select></label><button class="btn" onclick="reserve(current)">'+book+' '+icon('up')+'</button></div>'
+$('footer').innerHTML='<span>© Greece Confidential</span><button onclick="info()">'+about+'</button><a href="#contact">'+contact+'</a><a href="tel:+306944468151">+30 694 446 8151</a>'
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const office=t('34 Ikoniou St, Athens 171 23, Greece','Ικονίου 34, Αθήνα 171 23, Ελλάδα')
+const enquiry=encodeURIComponent(current?.name||'The Loom Collection')
+const contactLinks=[
+ ['phone',t('Phone','Τηλέφωνο'),'+30 694 446 8151','tel:+306944468151'],
+ ['mail','Email','info@greececonfidential.com','mailto:info@greececonfidential.com?subject='+enquiry],
+ ['chat','WhatsApp',t('Start a conversation','Στείλτε μήνυμα'),'https://wa.me/306944468151'],
+ ['pin',t('Athens office','Γραφείο Αθήνας'),office,'https://www.google.com/maps/search/?api=1&query=Ikoniou+34+17123+Athens+Greece']
+]
+$('#contact').innerHTML='<div><div class="eyebrow">Greece Confidential</div><h2 id="contactTitle">'+contact+'</h2><a class="official" href="https://greececonfidential.com/" target="_blank" rel="noopener">greececonfidential.com ↗</a></div><address>'+contactLinks.map(([symbol,label,value,href])=>'<a href="'+esc(href)+'" '+(href.startsWith('https:')?'target="_blank" rel="noopener"':'')+'>'+icon(symbol)+'<span><small>'+label+'</small>'+value+'</span></a>').join('')+'</address>'
 const pic=(s,i,w)=>'<img src="'+esc(s.photos[i])+'?w='+w+'&amp;fit=max&amp;auto=format" alt="'+esc(s.name)+' · '+(i+1)+'">'
 const area=s=>'<div class="loc">'+icon('pin')+esc(t(s.area,s.areaEl))+'</div>'
 const stats=s=>icon('people')+s.guests+t(' guests',' άτομα')+'<b>·</b>'+icon('size')+s.size+' m²'
@@ -82,8 +99,8 @@ function popup(html){
  if(!dialog.open)dialog.showModal()
 }
 dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
-function info(phone=false){
- popup('<h2>'+(phone?contact:about)+'</h2><p>'+(phone?t('For enquiries about any of our four stays, call our reservations team.','Για πληροφορίες σχετικά με τα τέσσερα καταλύματα, καλέστε την ομάδα κρατήσεων.'):t('Greece Confidential brings together four private homes in Athens and Mykonos. We can help you choose between a stay in the city, a house in Chora or a few days by Ornos Beach.','Η Greece Confidential παρουσιάζει τέσσερα σπίτια στην Αθήνα και τη Μύκονο. Θα σας βοηθήσουμε να επιλέξετε ανάμεσα σε μια διαμονή στην πόλη, ένα σπίτι στη Χώρα ή λίγες ημέρες κοντά στην παραλία του Ορνού.'))+'</p><a class="btn" href="tel:+306944468151">+30 694 446 8151</a><a class="btn alt" href="https://greececonfidential.com/">Greece Confidential ↗</a>')
+function info(){
+ popup('<h2>'+about+'</h2><p>'+t('Greece Confidential brings together four private homes in Athens and Mykonos. We can help you choose between a stay in the city, a house in Chora or a few days by Ornos Beach.','Η Greece Confidential παρουσιάζει τέσσερα σπίτια στην Αθήνα και τη Μύκονο. Θα σας βοηθήσουμε να επιλέξετε ανάμεσα σε μια διαμονή στην πόλη, ένα σπίτι στη Χώρα ή λίγες ημέρες κοντά στην παραλία του Ορνού.')+'</p><a class="btn" href="tel:+306944468151">+30 694 446 8151</a><a class="btn alt" href="https://greececonfidential.com/">Greece Confidential ↗</a>')
 }
 const searchValues={adults:'2',checkin:'',checkout:''}
 function reserve(s){
