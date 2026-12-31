@@ -3,11 +3,10 @@ async function versions(env){
  if(!live.ok)throw Error('preview '+live.status)
  const before=await live.text()
  const files=["index.html","guide.js","logo.b64","worker.mjs","stays.json","build.mjs","deploy.mjs"]
- const encoder=new TextEncoder()
  const hash=new crypto.DigestStream('SHA-256')
  const writer=hash.getWriter()
  for(const f of files){
-  const res=await fetch('https://raw.githubusercontent.com/andreasstefanis1964/villaloommykonos/preview/loom-collection/loom-collection/'+f+'?sync='+Math.floor(Date.now()/180000),{redirect:'error'})
+  const res=await fetch('https://raw.githubusercontent.com/andreasstefanis1964/villaloommykonos/preview/loom-collection/loom-collection/'+f+'?sync='+Math.floor(Date.now()/180000),{redirect:'manual'})
   if(!res.ok)throw Error(f+' '+res.status)
   await writer.write(await res.arrayBuffer())
  }
@@ -25,7 +24,7 @@ export default {
  if(before===after)return
  const key='https://loom-preview-sync.andreas-8e1.workers.dev/retry/'+after
  if(await caches.default.match(key))return
- const result=await fetch('https://api.cloudflare.com/client/v4/workers/builds/deploy_hooks/'+env.HOOK,{method:'POST',redirect:'error'})
+ const result=await fetch('https://api.cloudflare.com/client/v4/workers/builds/deploy_hooks/'+env.HOOK,{method:'POST',redirect:'manual'})
  if(!result.ok)throw Error('build '+result.status)
  await caches.default.put(key,new Response('queued',{headers:{'Cache-Control':'public,max-age=1800'}}))
  }
