@@ -1,3 +1,37 @@
+async function contactMessage(request,env){
+ const reply=status=>Response.json({accepted:status===200},{status,headers:{'cache-control':'no-store'}})
+ if(request.method!=='POST')return reply(405)
+ if(request.headers.get('Origin')!==new URL(request.url).origin)return reply(403)
+ if(request.headers.get('content-type')?.split(';')[0]!=='application/json')return reply(415)
+ if(Number(request.headers.get('content-length'))>20000)return reply(413)
+ let data
+ try{
+  const reader=request.body.getReader(),decoder=new TextDecoder()
+  let raw='',size=0
+  while(true){
+   const {value,done}=await reader.read()
+   if(done)break
+   size+=value.length
+   if(size>20000){await reader.cancel();return reply(413)}
+   raw+=decoder.decode(value,{stream:true})
+  }
+  data=JSON.parse(raw+decoder.decode())
+ }catch{return reply(400)}
+ if(!data||data.website||!['stay','name','email','message'].every(k=>typeof data[k]==='string'))return reply(400)
+ const stay=fallback.find(s=>s.slug===data.stay)
+ const name=data.name.trim(),email=data.email.trim(),message=data.message.trim()
+ if(!stay||!name||name.length>100||email.length>254||!message||message.length>3000||
+   /[\x00-\x1f\x7f]/.test(data.name+data.email)||!/^[-a-zA-Z0-9._+%]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email))return reply(400)
+ if(!env.LOOM_EMAIL||!env.CONTACT_LIMIT)return reply(503)
+ try{
+  const {success}=await env.CONTACT_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'})
+  if(!success)return reply(429)
+  const text=['Greece Confidential · '+stay.name,'','Name: '+name,'Email: '+email,'',message].join('\n')
+  const html='<p style="white-space:pre-wrap">'+text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>'
+  const sent=await env.LOOM_EMAIL.send({from:{email:'contact@loom.ela-tourism-technologies.com',name:'Greece Confidential'},to:'info@greececonfidential.com',replyTo:email,subject:'Greece Confidential | '+stay.name,text,html})
+  return reply(sent?.messageId?200:502)
+ }catch(e){console.warn('Contact delivery',e.code||'unavailable');return reply(503)}
+}
 // Read only the dated public collection results. Unknown markup is never a vacancy.
 function parseAvailability(html,checkin,checkout,adults){
  const body=html.split('<body')[1]?.split('<script')[0]||''
@@ -43,6 +77,7 @@ async function availability(u){
 const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,details,detailsEl,licenseNumber,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
 export default {async fetch(request,env={}){
  const u=new URL(request.url),host=u.hostname.replace(/^www\./,'')
+ if(u.pathname==='/contact')return contactMessage(request,env)
  if(u.pathname==='/availability')return availability(u)
  if(u.pathname==='/version')return new Response(env.LOOM_TREE||'local',{headers:{'cache-control':'no-store'}})
  if(u.pathname==='/logo.jpg')return new Response(Uint8Array.from(atob(logoData),c=>c.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'public,max-age=86400'}})

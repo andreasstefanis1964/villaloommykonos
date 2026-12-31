@@ -57,6 +57,24 @@ dialog{background:var(--paper)}.reviews>p{border-color:var(--accent)}
 @media(max-width:800px){.contactMobile{display:grid;width:36px;height:42px;place-items:center}.actions .contactMobile svg{display:block;width:22px;height:22px}}
 @media(max-width:590px){#contact address{grid-template-columns:1fr;gap:16px}#contact{margin-top:36px}#contact address a{border-top:1px solid var(--line);padding-top:14px}}
 @media(max-width:375px){.contactMobile{width:27px}.lang select{padding:0}}
+#contact{grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:22px 6%;align-items:start}
+#contact address{grid-template-columns:1fr;gap:12px}
+#contact>div{align-self:end}
+#enquiry{grid-column:2;grid-row:1/3;min-width:0;background:var(--paper);padding:clamp(20px,3vw,42px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#enquiry h3,#enquiry .wide{grid-column:1/-1}
+#enquiry h3{font-size:clamp(26px,2.3vw,38px)}
+#enquiry label{font-size:14px;min-width:0}
+#enquiry input,#enquiry textarea,#enquiry select{display:block;width:100%;margin-top:7px;min-height:44px;border:1px solid var(--line);border-radius:2px;background:white;padding:11px;color:var(--ink);font:16px Arial}
+#enquiry textarea{resize:vertical;line-height:1.45}
+#enquiry :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sendrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#enquiry small{font-size:12px;margin:0;color:var(--ink);overflow-wrap:anywhere}
+#enquiry button:disabled{opacity:.55}
+#enquiry [role=status]{line-height:1.6;font-size:15px}
+#enquiry [role=status]:empty{display:none}
+#enquiry [role=status] a{text-decoration:underline}
+@media(max-width:850px){#contact{grid-template-columns:1fr}#enquiry{grid-column:1;grid-row:auto}#contact address{grid-template-columns:1fr 1fr}}
+@media(max-width:590px){#contact address,#enquiry{grid-template-columns:1fr}#enquiry{padding:18px 14px;gap:14px}.sendrow .btn{width:100%}}
 </style>
 <div class="mast"><header></header><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a></div><main></main><section id="contact" aria-labelledby="contactTitle" tabindex="-1"></section><footer></footer><dialog></dialog>
 <script>
@@ -91,6 +109,38 @@ const contactLinks=[
  ['pin',t('Athens office','Γραφείο Αθήνας'),office,'https://www.google.com/maps/search/?api=1&query=Ikoniou+34+17123+Athens+Greece']
 ]
 $('#contact').innerHTML='<div><div class="eyebrow">Greece Confidential</div><h2 id="contactTitle">'+contact+'</h2><a class="official" href="https://greececonfidential.com/" target="_blank" rel="noopener">greececonfidential.com ↗</a></div><address>'+contactLinks.map(([symbol,label,value,href])=>'<a href="'+esc(href)+'" '+(href.startsWith('https:')?'target="_blank" rel="noopener"':'')+'>'+icon(symbol)+'<span><small>'+label+'</small>'+value+'</span></a>').join('')+'</address>'
+const contactSection=$('#contact')
+contactSection.insertAdjacentHTML('beforeend','<form id="enquiry" action="/contact" method="post"><h3>'+t('Send us a message','Στείλτε μας μήνυμα')+'</h3><label class="wide">'+t('Property','Κατάλυμα')+'<select required name="stay"><option value="">'+t('Select a property','Επιλέξτε κατάλυμα')+'</option>'+defaults.map(s=>'<option value="'+esc(s.slug)+'" '+(s===current?'selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label><label>'+t('Full name','Ονοματεπώνυμο')+'<input autocomplete="name" name="name" maxlength="100" required></label><label>Email<input type="email" autocomplete="email" name="email" maxlength="254" required></label><label class="wide">'+t('Message','Μήνυμα')+'<textarea name="message" rows="4" maxlength="3000" required></textarea></label><label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label><div class="wide sendrow"><button class="btn">'+t('Send message','Αποστολή μηνύματος')+icon('arrow')+'</button><small>'+t('Sent to','Παραλήπτης')+' · info@greececonfidential.com</small></div><div class="wide" role="status" aria-live="polite"></div></form>')
+const formContact=$('#enquiry')
+formContact.addEventListener('input',()=>{formContact.querySelector('[role=status]').replaceChildren()})
+formContact.onsubmit=async event=>{
+ event.preventDefault()
+ const form=event.currentTarget,button=form.querySelector('button'),note=form.querySelector('[role=status]')
+ if(button.disabled)return
+ const data=Object.fromEntries(new FormData(form))
+ const stay=defaults.find(x=>x.slug===data.stay)
+ if(!stay||!data.name.trim()||!data.message.trim()){
+  note.textContent=t('Please fill in all fields.','Συμπληρώστε όλα τα πεδία.')
+  return
+ }
+ const fields=Array.from(form.elements)
+ fields.forEach(x=>x.disabled=true)
+ note.textContent=t('Sending…','Αποστολή…')
+ try{
+  const res=await fetch('/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)})
+  if(res.status===429){note.textContent=t('Please wait a minute before sending again.','Περιμένετε ένα λεπτό πριν προσπαθήσετε ξανά.');return}
+  if(res.status===400){note.textContent=t('Check your email address and message.','Ελέγξτε τη διεύθυνση email και το μήνυμά σας.');return}
+  if(!res.ok||!(await res.json()).accepted)throw Error()
+  form.reset()
+  note.textContent=t('Thank you. Your message about ','Ευχαριστούμε. Το μήνυμά σας για το ')+stay.name+t(' has been sent.',' στάλθηκε.')
+ }catch{
+  note.textContent=t('We could not confirm sending. Your message is still here. ','Δεν επιβεβαιώθηκε η αποστολή. Το μήνυμά σας παραμένει στη φόρμα. ')
+  const mail=document.createElement('a')
+  mail.href='mailto:info@greececonfidential.com?subject='+encodeURIComponent(stay.name)+'&body='+encodeURIComponent(data.name+' · '+data.email+'\n\n'+data.message)
+  mail.textContent=t('Open in your email app','Άνοιγμα στην εφαρμογή email')
+  note.append(mail)
+ }finally{fields.forEach(x=>x.disabled=false)}
+}
 const pic=(s,i,w)=>'<img src="'+esc(s.photos[i])+'?w='+w+'&amp;fit=max&amp;auto=format" alt="'+esc(s.name)+' · '+(i+1)+'">'
 const area=s=>'<div class="loc">'+icon('pin')+esc(t(s.area,s.areaEl))+'</div>'
 const stats=s=>icon('people')+s.guests+t(' guests',' άτομα')+'<b>·</b>'+icon('size')+s.size+' m²'
@@ -104,7 +154,7 @@ function info(){
 }
 const searchValues={adults:'2',checkin:'',checkout:''}
 function reserve(s){
- if(!s){$("#availability").scrollIntoView({block:"center"});$("form input[type=date]").focus({preventScroll:true});return}
+ if(!s){$("#availability").scrollIntoView({block:"center"});$("#availability input[type=date]").focus({preventScroll:true});return}
  const search=t('Check availability','Έλεγχος διαθεσιμότητας')
  popup('<div class="staybook"><h2>'+esc(s.name)+'</h2><form id="dates"><label>'+t('Check-in','Άφιξη')+'<input name="checkin" type="date" required></label><label>'+t('Check-out','Αναχώρηση')+'<input name="checkout" type="date" required></label><label>'+t('Adults','Ενήλικες')+'<select name="adults">'+Array.from({length:6},(_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select></label><button class="btn">'+search+'</button></form><div role="status" id="result"></div></div>')
  const form=$('#dates'),result=$('#result'),submit=form.querySelector('button')
@@ -184,7 +234,7 @@ function show(i){
 const panda='https://book.roompanda.com/c/loom-properties'
 function initHome(){
  $('main').insertAdjacentHTML('beforeend','<form class="searchbox" id="availability" target="_blank" rel="noopener" action="'+panda+'"><input type="hidden" name="lang" value="'+t('en','el')+'"><h3>'+t('Plan your stay','Η διαμονή σας')+'</h3><label>'+t('Check-in','Άφιξη')+'<input required type="date" name="checkin"></label><label>'+t('Check-out','Αναχώρηση')+'<input required type="date" name="checkout"></label><label>'+t('Adults','Ενήλικες')+'<select name="adults">'+[1,2,3,4,5,6].map(n=>'<option '+(n===2?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button class="btn">'+t('Check availability','Διαθεσιμότητα')+icon('up')+'</button></form><section class="places"><h2>'+t('Explore the map','Τα καταλύματα στον χάρτη')+'</h2><div class="atlas"><div class="maplist"></div><div id="map" aria-label="'+t('Interactive map','Διαδραστικός χάρτης')+'"></div></div></section>')
- const {checkin,checkout}=$('form').elements
+ const {checkin,checkout}=$('#availability').elements
  const tomorrow=d=>new Date(Date.parse(d)+86400000).toISOString().slice(0,10)
  checkin.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens'}).format(new Date())
  checkin.oninput=()=>{checkout.min=tomorrow(checkin.value||checkin.min);if(checkout.value<checkout.min)checkout.value=''}

@@ -10,7 +10,10 @@ const files=["index.html","guide.js","logo.b64","worker.mjs","stays.json","build
 const snapshot=createHash('sha256')
 for(const f of files)snapshot.update(readFileSync(f))
 const body=new FormData()
-body.set('metadata',JSON.stringify({main_module:'bundle.mjs',bindings:[{type:'plain_text',name:'LOOM_TREE',text:tree},{type:'plain_text',name:'LOOM_SNAPSHOT',text:snapshot.digest('hex')}],compatibility_date:'2026-06-01',annotations:{'workers/message':'Loom preview '+sha}}))
+body.set('metadata',JSON.stringify({main_module:'bundle.mjs',bindings:[
+ {type:'ratelimit',name:'CONTACT_LIMIT',namespace_id:'72164328',simple:{limit:4,period:60}},
+ {type:'send_email',name:'LOOM_EMAIL',allowed_destination_addresses:['info@greececonfidential.com']},
+ {type:'plain_text',name:'LOOM_TREE',text:tree},{type:'plain_text',name:'LOOM_SNAPSHOT',text:snapshot.digest('hex')}],compatibility_date:'2026-06-01',annotations:{'workers/message':'Loom preview '+sha}}))
 body.set('bundle.mjs',new Blob([readFileSync('bundle.mjs')],{type:'application/javascript+module'}),'bundle.mjs')
 const res=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/scripts/loom-collection',{
  method:'PUT',headers:{Authorization:'Bearer '+token},body
