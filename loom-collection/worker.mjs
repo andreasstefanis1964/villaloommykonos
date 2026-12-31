@@ -9,7 +9,7 @@ export default {async fetch(request){
  if(!['/','/collection',...fallback.map(s=>'/'+s.slug)].includes(u.pathname))return new Response('Not found',{status:404})
  let stays=fallback
  try{
-  const res=await fetch('https://o8xljw50.apicdn.sanity.io/v2025-02-19/data/query/production?query='+encodeURIComponent(query),{signal:AbortSignal.timeout(2500)})
+  const res=await fetch('https://o8xljw50.api.sanity.io/v2025-02-19/data/query/production?query='+encodeURIComponent(query),{signal:AbortSignal.timeout(2500)})
   if(!res.ok)throw Error('Sanity '+res.status)
   const {result}=await res.json()
   stays=fallback.map(s=>{
