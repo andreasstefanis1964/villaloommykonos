@@ -18,6 +18,9 @@ footer{margin-top:60px;border-top:1px solid var(--line);font-size:13px;gap:16px;
 .card:after{background:linear-gradient(180deg,transparent 25%,#101a211c 40%,#0d191fe6 100%)}
 @media(min-width:1101px){.grid:has(.card:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
 @media(max-width:365px){.actions .btn{padding:10px 7px}.brand svg{width:26px}}
+.searchbox,.places{margin:40px 0 0}.searchbox{border:1px solid var(--line);padding:26px;display:flex;align-items:end;gap:22px;scroll-margin:20px}.searchbox h3{font-size:29px;align-self:center;flex:1}.searchbox label{font-size:13px;flex:1;min-width:0}.searchbox input,.searchbox select{display:block;width:100%;min-width:0;height:52px;padding:10px;border:1px solid var(--line);background:white;color:inherit;font:16px Arial;margin-top:8px}.searchbox .btn{min-height:52px}.places{padding-top:20px}.places h2{font-size:44px;margin-bottom:26px}.atlas{display:grid;grid-template-columns:32% 1fr;gap:28px}.maplist{display:grid;align-content:center}.maplist button{display:flex;align-items:center;text-align:left;gap:14px;padding:16px 10px;border-bottom:1px solid var(--line);font:20px Georgia}.maplist img{width:72px;height:62px;object-fit:cover}.maplist small{display:block;font:12px Arial;margin-top:6px}.maplist button[aria-pressed=true]{background:#eee9dd}#map{height:440px;background:#e6ebe7;z-index:0}.loom-pin{background:#183744;border-radius:50%;border:2px solid white;color:white;text-align:center;line-height:32px;font-size:15px;box-shadow:0 2px 6px #0004}.loom-pin.city{border-radius:24px}.leaflet-popup-content a{display:block;font:18px Georgia;color:#183744}.leaflet-popup-content a:last-child{font:13px Arial;color:#795526;margin-top:10px}
+@media(max-width:1050px){.searchbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}.searchbox h3{grid-column:span 2}.atlas{grid-template-columns:1fr}.maplist{grid-template-columns:1fr 1fr}.maplist button{font-size:16px}.maplist img{width:48px;height:48px}.places h2{font-size:34px}}
+@media(max-width:600px){.searchbox,.places{margin-top:22px}.searchbox{padding:10px;gap:8px}.searchbox input{padding:3px;font-size:14px}.searchbox .btn{padding:8px;font-size:12px;gap:4px}.maplist img{display:none}.maplist button{padding:12px 5px;font-size:15px}.atlas{gap:12px}#map{height:360px}.places h2{margin-bottom:10px}}
 </style>
 <header></header><main></main><footer></footer><dialog></dialog>
 <script>
@@ -52,13 +55,15 @@ function info(phone=false){
  popup('<h2>'+(phone?contact:about)+'</h2><p>'+(phone?t('For enquiries about any of our four stays, call our reservations team.','Για πληροφορίες σχετικά με τα τέσσερα καταλύματα, καλέστε την ομάδα κρατήσεων.'):t('Greece Confidential brings together four private homes in Athens and Mykonos. We can help you choose between a stay in the city, a house in Chora or a few days by Ornos Beach.','Η Greece Confidential παρουσιάζει τέσσερα σπίτια στην Αθήνα και τη Μύκονο. Θα σας βοηθήσουμε να επιλέξετε ανάμεσα σε μια διαμονή στην πόλη, ένα σπίτι στη Χώρα ή λίγες ημέρες κοντά στην παραλία του Ορνού.'))+'</p><a class="btn" href="tel:+306944468151">+30 694 446 8151</a><a class="btn alt" href="https://greececonfidential.com/">Greece Confidential ↗</a>')
 }
 function reserve(s){
- if(!s)return popup('<h2>'+t('Choose your stay','Επιλέξτε κατάλυμα')+'</h2>'+defaults.map((v,i)=>'<button class="choice" onclick="reserve(defaults['+i+'])">'+pic(v,0,180)+esc(v.name)+icon('arrow')+'</button>').join(''))
+ if(!s){$("#availability").scrollIntoView({block:"center"});$("form input").focus({preventScroll:true});return}
+
  popup('<h2>'+esc(s.name)+'</h2>'+directBookingLink(s))
 }
 function directBookingLink(s){
  return '<a class="btn" href="https://ibe.channex.io/'+encodeURIComponent(s.direct)+'?lang='+t('en','el')+'" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a>'
 }
 function filter(n){
+ refreshMap(n)
  document.querySelectorAll('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
  $('.grid').innerHTML=defaults.map((s,i)=>{
  if(n&&n!==(i<2?1:2))return ''
@@ -73,6 +78,54 @@ function show(i){
  $('.photo img').outerHTML=pic(s,index,1600)
  document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
 }
+const panda='https://book.roompanda.com/c/loom-properties'
+function initHome(){
+ $('main').insertAdjacentHTML('beforeend','<form class="searchbox" id="availability" target="_blank" rel="noopener" action="'+panda+'"><h3>'+t('Plan your stay','Η διαμονή σας')+'</h3><label>'+t('Check-in','Άφιξη')+'<input required type="date" name="checkin"></label><label>'+t('Check-out','Αναχώρηση')+'<input required type="date" name="checkout"></label><label>'+t('Adults','Ενήλικες')+'<select name="adults">'+[1,2,3,4,5,6].map(n=>'<option '+(n===2?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button class="btn">'+t('Check availability','Διαθεσιμότητα')+icon('up')+'</button></form><section class="places"><h2>'+t('Explore the map','Τα καταλύματα στον χάρτη')+'</h2><div class="atlas"><div class="maplist"></div><div id="map" aria-label="'+t('Interactive map','Διαδραστικός χάρτης')+'"></div></div></section>')
+ const {checkin,checkout}=$('form').elements
+ const tomorrow=d=>new Date(Date.parse(d)+86400000).toISOString().slice(0,10)
+ checkin.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens'}).format(new Date())
+ checkin.oninput=()=>{checkout.min=tomorrow(checkin.value||checkin.min);if(checkout.value<checkout.min)checkout.value=''}
+ checkin.oninput()
+ filter(0)
+}
+let map,markers=[],region=0
+const coords=[[37.4450928,25.3270921],[37.4235032,25.3232898],[37.9718822,23.7464678],[37.9671637,23.7262522]]
+function refreshMap(n){
+ region=n
+ const ids=n===1?[0,1]:n===2?[2,3]:[0,1,2,3]
+ $('.maplist').innerHTML=ids.map(i=>'<button onclick="locateStay('+i+')">'+pic(defaults[i],0,160)+'<span>'+(i+1)+'. '+esc(defaults[i].name)+'<small>'+esc(t(defaults[i].area,defaults[i].areaEl))+'</small></span></button>').join('')
+ if(!map)return
+ markers.forEach(m=>m.remove())
+ markers=[]
+ if(!n){
+ for(const i of [0,2]){
+ const city=i?t('Athens','Αθήνα'):t('Mykonos','Μύκονος')
+ markers[i]=L.marker(coords[i],{title:city,icon:L.divIcon({className:'loom-pin city',html:city+' · 2',iconSize:[110,36]})}).addTo(map).on('click',()=>filter(i?2:1))
+ }
+ map.fitBounds(coords,{padding:[68,48],animate:false})
+ return
+ }
+ for(const i of ids){
+  const s=defaults[i]
+  markers[i]=L.marker(coords[i],{title:s.name,icon:L.divIcon({className:'loom-pin',html:String(i+1),iconSize:[36,36]})}).addTo(map)
+  .bindPopup('<a href="'+link(s.slug)+'">'+esc(s.name)+' →</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+coords[i].join(',')+'">'+t('Directions','Οδηγίες διαδρομής')+' ↗</a>')
+  .on('click',()=>locateStay(i))
+ }
+ map.fitBounds(ids.map(i=>coords[i]),{padding:[40,45],maxZoom:14,animate:false})
+}
+function locateStay(i){
+ if(!map){window.open('https://www.google.com/maps/search/?api=1&query='+coords[i].join(','),'_blank','noopener');return}
+ if(!region)filter(i<2?1:2)
+ map.setView(coords[i],16,{animate:false})
+ markers[i].openPopup()
+ document.querySelectorAll('.maplist button').forEach(b=>b.setAttribute('aria-pressed',b.innerText.startsWith((i+1)+'.')))
+}
+function loadMap(){
+ if(!window.L){$('#map').textContent=t('Choose a property to open Google Maps.','Επιλέξτε κατάλυμα για άνοιγμα στο Google Maps.');return}
+ map=L.map('map',{scrollWheelZoom:false}).setView(coords[0],14)
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
+ refreshMap(region)
+}
 if(current){
  const s=current
  document.title=s.name+' | Greece Confidential'
@@ -80,6 +133,10 @@ if(current){
  document.onkeydown=e=>{if(!dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))}
 }else{
  $('main').innerHTML='<div class="intro"><h1>'+t('The <i>Loom</i> Collection','Η συλλογή <i>Loom</i>')+'</h1><div class="filters">'+[t('All stays','Όλα'),t('Mykonos','Μύκονος'),t('Athens','Αθήνα')].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')+'</div></div><div class="grid"></div>'
- filter(0)
+ initHome()
+ const css=document.createElement('link')
+ css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.crossOrigin='anonymous';css.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';document.head.append(css)
+ const script=document.createElement('script')
+ script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='anonymous';script.onload=script.onerror=loadMap;document.head.append(script)
 }
 </script></html>
