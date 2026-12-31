@@ -57,14 +57,14 @@ function focusPoint(i){
 }
 function guide(){
  const [rating,total,a,b]=guestNotes[stayIndex]
- const items=[[0,1,2,3,4,5,6,7,11],[0,1,2,4,7,8,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,7,10,11]][stayIndex]
+ const items=[[0,1,2,3,4,5,6,7,11],[0,1,2,3,4,7,8,9],[0,1,2,3,4,5,7,10],[0,1,2,3,4,7,10,11]][stayIndex]
  $('main').insertAdjacentHTML('beforeend','<section class="extra"><h2>'+t('Amenities','Παροχές')+'</h2><div class="amenities">'+items.map(i=>{const [en,el,d]=amenities[i];return '<div><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+t(en,el)+'</div>'}).join('')+'</div></section><section class="extra local"><h2>'+t('Explore nearby','Στη γύρω περιοχή')+'</h2><div class="filters categories">'+t(['Sights','Beaches','Restaurants','Bars'],['Αξιοθέατα','Παραλίες','Εστιατόρια','Μπαρ']).map((v,i)=>'<button onclick="category('+i+')">'+v+'</button>').join('')+'</div><p>'+t('Approximate straight-line distances from ','Αποστάσεις κατά προσέγγιση σε ευθεία γραμμή από το ')+esc(current.name)+'.</p><div class="atlas"><div class="maplist"></div><div id="map"></div></div></section><section class="extra"><h2>'+t('Guest reviews','Κριτικές επισκεπτών')+'</h2><div class="reviews"><div><strong>'+rating.toLocaleString(gr?'el-GR':'en')+' / 10</strong><p>'+total+t(' reviews',' κριτικές')+' · Booking.com</p></div><p>'+t(...a)+'</p><p>'+t(...b)+'</p></div><small>'+t('Summaries of guest feedback on Booking.com. Rating and review count recorded in December 2026.','Περιλήψεις σχολίων από την Booking.com. Η βαθμολογία και το πλήθος κριτικών καταγράφηκαν τον Δεκέμβριο 2026.')+'</small></section>')
  category(0)
 }
 
 async function weather(){
  const city=mykonos?t('Mykonos','Μύκονος'):t('Athens','Αθήνα')
- document.body.insertAdjacentHTML('afterbegin','<div class="forecast"><a href="https://www.yr.no/en/forecast/daily-table/'+coords[stayIndex].join(',')+'" target="_blank" rel="noopener">'+city+' · '+t('Weather forecast','Πρόγνωση καιρού')+' ↗</a></div>')
+ $('.mast').insertAdjacentHTML('afterbegin','<div class="forecast"><a href="https://www.yr.no/en/forecast/daily-table/'+coords[stayIndex].join(',')+'" target="_blank" rel="noopener">'+city+' · '+t('Weather forecast','Πρόγνωση καιρού')+' ↗</a></div>')
  try{
  const res=await fetch('/weather/'+stayIndex)
  if(!res.ok)return

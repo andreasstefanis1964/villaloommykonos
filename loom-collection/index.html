@@ -27,8 +27,25 @@ footer{margin-top:60px;border-top:1px solid var(--line);font-size:13px;gap:16px;
 @media(max-width:420px){.brand svg{display:none}.actions{gap:4px}.brand{font-size:16px}.actions .btn{font-size:11px;padding:12px 8px}.brand small{font-size:7px}}
 header{background:white;height:104px}.brand{display:block;width:100px;height:96px;overflow:hidden}.brand img{width:128px;height:auto;display:block;margin:-9px 0 0 -14px}.lang select{padding:5px;font-size:15px}.forecast{text-align:center;background:#183744;color:white;padding:9px;font-size:13px;height:35px}.extra{border-top:1px solid var(--line);margin-top:52px;padding-top:38px}.extra h2{font-size:clamp(32px,3vw,48px);margin-bottom:26px}.amenities,.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.amenities div{display:flex;align-items:center;gap:14px}.amenities svg{height:27px;width:27px;color:#947040}.categories{justify-content:start;flex-wrap:wrap}.local p,.reviews+small{font-size:13px;color:#52636b}.local .maplist button{font:16px Arial;min-height:64px}.local .maplist small{margin:0 0 0 auto;white-space:nowrap}.local .maplist strong{color:#947040}.loom-pin.base{background:#956322;font-size:25px;line-height:34px}.reviews{padding:28px;background:#eeeae0;margin-bottom:16px}.reviews strong{font:38px Georgia}.reviews p{margin:6px 0}.reviews>p{border-left:1px solid #c3b693;padding-left:22px}
 @media(max-width:850px){header{height:84px}.brand{height:80px;width:84px}.brand img{width:106px;margin:-8px 0 0 -11px}.forecast+header~.whatsapp{top:56px}.whatsapp{top:21px}.amenities{grid-template-columns:1fr 1fr;font-size:13px;gap:20px 10px}.reviews{grid-template-columns:1fr}.categories{gap:12px;font-size:12px}.local .maplist{grid-template-columns:1fr}.local .maplist button{min-height:42px;padding:10px;font-size:14px}.extra{margin-top:32px;padding-top:26px}.lang select{font-size:13px}.amenities div{gap:9px}}
+body{--ink:#183744;--tint:#eeeae0;--accent:#8c6632;--paper:#faf9f5;--bar:#fff;background:var(--paper);color:var(--ink)}
+body[data-stay="villa-loom-mykonos"]{--ink:#164d64;--accent:#925c2b;--tint:#e4eff0;--bar:#f4fafb;--paper:#fcfbf7;--line:#cbdcdc}
+body[data-stay="loom-suite-ornos"]{--ink:#594638;--accent:#875b34;--tint:#efe4d4;--bar:#f9f3ea;--paper:#fffcf6;--line:#dfd3c4}
+body[data-stay="loom-suite-downtown-athens"]{--ink:#394251;--accent:#745631;--tint:#e6e8ed;--bar:#f0f2f5;--paper:#fafafa;--line:#d3d6de}
+body[data-stay="acropolis-loom-suite"]{--ink:#524034;--accent:#98482e;--tint:#efe1d7;--bar:#f9eee8;--paper:#fdf9f4;--line:#e4d1c5}
+.mast{position:sticky;top:0;z-index:1100;box-shadow:0 2px 9px #14130e08}
+header{background:var(--bar)}.brand{background:white;border-radius:4px}
+html{scroll-padding-top:146px}.forecast,.btn,.loom-pin{background:var(--ink)}.btn:hover,.loom-pin.base{background:var(--accent)}
+.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.reviews,.maplist button[aria-pressed=true]{background:var(--tint)}
+.local .maplist strong,.amenities svg,.detail .loc,.leaflet-popup-content a:last-child,nav button:hover,.back:hover{color:var(--accent)}
+.filters [aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.detail .facts,.back{color:var(--ink)}
+.thumbs [aria-pressed=true]{outline-color:var(--accent)}
+dialog{background:var(--paper)}.reviews>p{border-color:var(--accent)}
+@media(max-width:850px){.forecast+header~.whatsapp{top:56px}html{scroll-padding-top:126px}.mast .whatsapp{right:4%}.local .maplist{grid-template-columns:1fr}}
+@media(max-width:365px){.brand{width:63px;height:68px}.brand img{width:89px;margin:-7px 0 0 -13px}.lang select{padding:0}.actions .btn{padding:11px 6px}}
 </style>
-<header></header><main></main><footer></footer><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a><dialog></dialog>
+<div class="mast"><header></header><a class="whatsapp" href="https://wa.me/306944468151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +30 694 446 8151" title="WhatsApp +30 694 446 8151"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.6L.7 23.2l1.6-5.9A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.7 14L3.4 20.5l3.6-.9A9.1 9.1 0 1 0 12 2.9Z"/><path d="M8.2 6.5c-.6 0-1.9 1.3-1.9 2.9 0 2.6 4.1 7.7 8.6 8.1 1.6.1 3.2-1.4 3-2.7-.1-.4-2.9-1.8-3.3-1.7-.4.1-1 1.4-1.5 1.4-.7 0-3.5-2.2-3.7-3.3-.1-.4 1.2-1.2 1.1-1.8l-1.2-2.7c-.2-.3-.8-.2-1.1-.2Z"/></svg><span>WhatsApp</span></a></div><main></main><footer></footer><dialog></dialog>
 <script>
 const defaults=/*DATA*/null;
 const $=q=>document.querySelector(q), dialog=$('dialog'), url=new URL(location.href)
@@ -137,6 +154,7 @@ function loadMap(){
 }
 /*GUIDE*/
 if(current){
+ document.body.dataset.stay=current.slug
  const s=current
  document.title=s.name+' | Greece Confidential'
  $('main').innerHTML='<a class="back" href="'+home+'">← '+t('All stays','Όλα τα καταλύματα')+'</a><section class="detail"><div><div class="photo">'+pic(s,0,1600)+'<button aria-label="Previous" onclick="show(index-1)">←</button><button aria-label="Next" onclick="show(index+1)">→</button></div><div class="thumbs">'+s.photos.map((_,i)=>'<button onclick="show('+i+')" aria-pressed="'+(i===0)+'">'+pic(s,i,180)+'</button>').join('')+'</div></div><article>'+area(s)+'<h1>'+esc(s.name)+'</h1><div class="facts">'+stats(s)+'<b>·</b>'+s.rooms+t(s.rooms===1?' bedroom':' bedrooms',s.rooms===1?' υπνοδωμάτιο':' υπνοδωμάτια')+'</div><p>'+esc(t(s.description,s.descriptionEl))+'</p><p>Wi-Fi · '+t('Air conditioning · Kitchen','Κλιματισμός · Κουζίνα')+'</p><div class="row">'+directBookingLink(s)+'</div></article></section>'
