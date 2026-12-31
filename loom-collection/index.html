@@ -224,6 +224,7 @@ if(current){
  const details=t(s.details,s.detailsEl)
  $('main').insertAdjacentHTML('beforeend','<section class="extra story" id="description"><h2>'+t('The home and its neighbourhood','Το σπίτι και η γειτονιά')+'</h2><div>'+details.split(/\n\n/).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div></section>')
  guide()
+ directions()
  const other=defaults.find(x=>x.destination===s.destination&&x.slug!==s.slug)
  if(other){
   const destination=s.destination==='athens'?t('Also in Athens','Επίσης στην Αθήνα'):t('Also in Mykonos','Επίσης στη Μύκονο')
