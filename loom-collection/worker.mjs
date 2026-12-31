@@ -1,4 +1,4 @@
-const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
+const query='*[_type=="stay" && !(_id in path("drafts.**"))]{slug,name,description,descriptionEl,details,detailsEl,licenseNumber,area,areaEl,guests,size,rooms,"photos":gallery[].asset->url}'
 export default {async fetch(request,env={}){
  const u=new URL(request.url),host=u.hostname.replace(/^www\./,'')
  if(u.pathname==='/version')return new Response(env.LOOM_TREE||'local',{headers:{'cache-control':'no-store'}})
