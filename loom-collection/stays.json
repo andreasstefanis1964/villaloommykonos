@@ -1,0 +1,96 @@
+[
+  {
+    "slug": "villa-loom-mykonos",
+    "name": "Villa Loom Mykonos",
+    "area": "Chora, Mykonos",
+    "areaEl": "Χώρα, Μύκονος",
+    "guests": 6,
+    "size": 100,
+    "rooms": 2,
+    "booking": "villa-loom-mykonos-town",
+    "direct": "villa-loom-mykonos-town",
+    "description": "Step out into the lanes of Chora and walk to Little Venice. Back at this two-storey Cycladic house, two king bedrooms and a private rooftop terrace give everyone room to unwind.",
+    "descriptionEl": "Από τα σοκάκια της Χώρας φτάνετε με τα πόδια στη Μικρή Βενετία. Το διώροφο κυκλαδίτικο σπίτι διαθέτει δύο υπνοδωμάτια με king size κρεβάτια και ιδιωτική ταράτσα.",
+    "domain": "villaloom-mykonos.com",
+    "photos": [
+      "https://cdn.sanity.io/images/o8xljw50/production/46c027e9a4df2850b06d1bcf3f8e1d65baa0764f-3316x2213.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/ba50dc6af14a534e1f3ff875dab646119c63b9c4-3316x2213.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/150571da725d32c6aab01419b68885d0eedf621f-3316x2213.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/3a0118818360aa282d020e1c948054657e529a24-3316x2213.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/75a69958081f88a06da023c88e94a808f7b0bf50-3316x2213.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/6e10dc3bf5176c42a4f65640d5a396a3cc13de14-3316x2213.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/727e499cd561a573aeee6c5251158f94ea518264-3318x2212.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/59b714d200584ea821fabee11b1e3b9381a6d1a9-5013x3346.webp"
+    ]
+  },
+  {
+    "slug": "loom-suite-ornos",
+    "name": "Loom Suite Ornos",
+    "area": "Ornos, Mykonos",
+    "areaEl": "Ορνός, Μύκονος",
+    "guests": 4,
+    "size": 60,
+    "rooms": 2,
+    "booking": "loom-suite-ornos",
+    "direct": "online-booking-loom-suite-ornos",
+    "description": "Just 200 metres from Ornos Beach, this two-bedroom home looks onto a garden and courtyard. Start the day on the balcony or prepare a meal in the fully equipped kitchen.",
+    "descriptionEl": "Μόλις 200 μέτρα από την παραλία του Ορνού, το σπίτι διαθέτει δύο υπνοδωμάτια και βλέπει σε κήπο και αυλή. Απολαύστε το πρωινό σας στο μπαλκόνι ή ετοιμάστε φαγητό στην πλήρως εξοπλισμένη κουζίνα.",
+    "domain": "loomsuite-ornos.com",
+    "photos": [
+      "https://cdn.sanity.io/images/o8xljw50/production/3358f528b5bf6ceb4ffaf5a37198d90369d9ba61-4128x2752.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/bf8ecb92782fdad4e2c41fee2aacfbed2c1a6bbc-4128x2752.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/11c0ea8870dd61de5fecca3e26537c9fea8efeb3-4128x2752.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/6f72319bae1d7962570ccadfe096903c728d39b4-4054x2703.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/926a4a9132547adb274abb7b02c2d37e89059f89-2752x4128.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/022ef173cb50151c71e7644ae6f3caf098142020-3840x2560.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/b68af83b322ae12e54009274bab6305e05e0b6d6-4128x2752.webp"
+    ]
+  },
+  {
+    "slug": "loom-suite-downtown-athens",
+    "name": "Loom Suite Downtown Athens",
+    "area": "Pangrati, Athens",
+    "areaEl": "Παγκράτι, Αθήνα",
+    "guests": 2,
+    "size": 35,
+    "rooms": 1,
+    "booking": "loom-suite-downtown-athens",
+    "direct": "online-booking-loom-suite-athens",
+    "description": "Set on Chironos Street in Pangrati, this studio for two is a short walk from the Panathenaic Stadium. A kitchen, washing machine and small balcony make it easy to settle in for a longer stay.",
+    "descriptionEl": "Στην οδό Χείρωνος στο Παγκράτι, λίγα λεπτά με τα πόδια από το Καλλιμάρμαρο, το στούντιο για δύο διαθέτει κουζίνα, πλυντήριο ρούχων και μικρό μπαλκόνι.",
+    "domain": "loomsuite-athens.com",
+    "photos": [
+      "https://cdn.sanity.io/images/o8xljw50/production/b8ef5988c8b5f27592eac12143569fabc861be00-1024x683.jpg",
+      "https://cdn.sanity.io/images/o8xljw50/production/ffac6197329661b2060b2ef4e3198a08fe5fed24-1024x683.jpg",
+      "https://cdn.sanity.io/images/o8xljw50/production/65f7fe466d798a4186326b32baa7ac7c4092bdb3-1024x683.jpg",
+      "https://cdn.sanity.io/images/o8xljw50/production/815b190f0963c6e4da175e9168144fc24da8a0a4-1024x683.jpg",
+      "https://cdn.sanity.io/images/o8xljw50/production/d5c76f6201d3886680bb56772da6b88fbf8d1983-1024x683.jpg",
+      "https://cdn.sanity.io/images/o8xljw50/production/9b2534ae1ac296bd0a1c789519cc9e151eab57e5-1024x683.jpg",
+      "https://cdn.sanity.io/images/o8xljw50/production/4072c6ff8bfcdccec12360b48ea75c5ff267546e-1024x683.jpg"
+    ]
+  },
+  {
+    "slug": "acropolis-loom-suite",
+    "name": "Acropolis Loom Suite",
+    "area": "Acropolis, Athens",
+    "areaEl": "Ακρόπολη, Αθήνα",
+    "guests": 4,
+    "size": 70,
+    "rooms": 2,
+    "booking": "acropolis-loom-suite-athena",
+    "direct": "online-booking-acropolis-loom-suite",
+    "description": "Walk to the Acropolis Museum or follow the paths up Philopappos Hill. The apartment has two double bedrooms, an open living and dining area and a balcony overlooking a quiet street.",
+    "descriptionEl": "Περπατήστε ως το Μουσείο Ακρόπολης ή ακολουθήστε τα μονοπάτια του Φιλοπάππου. Το διαμέρισμα διαθέτει δύο υπνοδωμάτια με διπλά κρεβάτια, ενιαίο καθιστικό με τραπεζαρία και μπαλκόνι σε ήσυχο δρόμο.",
+    "domain": "acropolisloomsuite.com",
+    "photos": [
+      "https://cdn.sanity.io/images/o8xljw50/production/e6c63b0a8d2ad2282a92f332ba89cfef88a2357e-4124x2749.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/f77a0acf2b40569f61d592e84f3881b8b079d11f-4122x2748.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/16677eff4f8900bf9434ee1c620422b60d2843b8-4098x2732.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/157b7b64e4af712601c7049a86315281f08e10b1-4018x2679.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/33cb66ef6927fb3cc0585d67a06bab659f08e3a1-4123x2750.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/9b591e4e0748f1b2d0d9b1bb82a1fd52cecc2b8a-4122x2748.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/5f094f17f0e2c2c95db9526003597b31d929ea95-4125x2750.webp",
+      "https://cdn.sanity.io/images/o8xljw50/production/1d2d55a9ed0c77d012fb9c562f51cfbb38b1ab3d-4124x2749.webp"
+    ]
+  }
+]

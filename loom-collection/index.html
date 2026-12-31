@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Greece Confidential • The Loom Collection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182f3a;font:15px Arial,sans-serif;--gold:#ab8148;--line:#dcdad1}button,a,select{cursor:pointer;color:inherit;text-decoration:none;font:inherit}button{background:none;border:none;padding:0}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;vertical-align:middle;flex:none}header,footer,.row,nav,.actions,.btn,.brand,.filters,.loc,.facts,.choice{display:flex;align-items:center}header,footer{padding:0 4%;justify-content:space-between;border-bottom:1px solid var(--line);height:94px}nav,.actions{gap:2.5vw;font-size:14px}nav button:hover,footer button:hover{color:var(--gold)}.brand{gap:11px;text-align:center;font:26px Georgia;letter-spacing:4px}.brand small{display:block;font:10px Arial;letter-spacing:2.5px;margin-top:3px}.brand svg{color:var(--gold);width:53px;height:53px;stroke-width:1.6}.btn{background:#183744;color:white;padding:17px 24px;gap:18px;justify-content:center;letter-spacing:.7px;font-size:13px;border-radius:2px}.btn:hover{background:#365862}.lang{font-size:13px;display:flex;align-items:center;gap:6px}.lang select{background:none;border:0}
+main{width:93%;margin:auto;max-width:1840px}.intro{text-align:center;padding:clamp(36px,6vh,80px) 0 34px}h1,h2,h3{font:normal clamp(48px,5vw,84px)/1.07 Georgia;margin:0;letter-spacing:-.045em}h1 i{font-weight:400;color:#977342}.filters{justify-content:center;gap:32px;margin-top:29px;font-size:14px}.filters button{padding-bottom:8px;color:#666b6b;border-bottom:2px solid transparent}.filters [aria-pressed=true]{color:#173746;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3vw}.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;color:white;height:clamp(440px,58vh,49vw);overflow:hidden;padding:clamp(18px,1.9vw,38px);isolation:isolate;border-radius:3px}.card img,.card:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s}.card:hover img{transform:scale(1.055)}.card:after{content:'';background:linear-gradient(180deg,transparent 26%,#101a2110 39%,#0d191fd9 100%);z-index:-1}.loc,.eyebrow{gap:7px;letter-spacing:1.8px;font-size:11px;text-transform:uppercase}.loc svg{width:16px}.card h2{font-size:clamp(27px,2.52vw,50px);letter-spacing:-.032em;margin:12px 0 22px;line-height:1.09}.facts{font-size:13px;gap:8px;border-top:1px solid #ffffff69;padding-top:17px}.facts b{margin:0 5px;font-weight:400;opacity:.7}.circle{margin-left:auto;border:1px solid #ffffffb0;border-radius:50%;display:grid;place-items:center;width:39px;height:39px}.card:hover .circle{background:white;color:#183744}
+footer{margin-top:60px;border-top:1px solid var(--line);font-size:13px;gap:16px;flex-wrap:wrap}dialog{border:none;background:#faf9f5;color:inherit;width:min(510px,94%);padding:40px 30px}dialog::backdrop{background:#071d2ad1}dialog h2,article h2{font-size:38px;margin:12px 0 22px}.close{position:absolute;top:10px;right:15px;font-size:27px}.choice{width:100%;text-align:left;gap:15px;padding:12px 0;border-top:1px solid var(--line)}.choice img{width:70px;height:60px;object-fit:cover}.choice svg{margin-left:auto}p{line-height:1.7;color:#465962}dialog .btn{margin-top:12px}.alt{border:1px solid #183744;background:transparent;color:inherit}.alt:hover{color:white}.back{display:inline-block;margin:30px 0}.detail{display:grid;grid-template-columns:55% 1fr;gap:5%;align-items:center}.detail h1{font-size:clamp(38px,4vw,82px);margin:18px 0}.detail .loc{color:#8c6632}.detail .facts{border-color:var(--line);flex-wrap:wrap}.detail .row{gap:12px;flex-wrap:wrap}.photo{position:relative}.photo img{width:100%;height:58vh;object-fit:cover;display:block}.photo button{position:absolute;top:46%;background:#faf9f5;border-radius:50%;width:44px;height:44px;left:12px}.photo button+button{left:auto;right:12px}.thumbs{display:flex;gap:8px;margin:10px 0}.thumbs button{flex:1}.thumbs img{width:100%;aspect-ratio:1.35;object-fit:cover}.thumbs [aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}.card{height:500px;padding:28px}.card h2{font-size:38px}nav{gap:18px}.detail{grid-template-columns:1fr;gap:22px}}
+@media(max-width:800px){nav{display:none}header{height:76px}.brand{font-size:19px;letter-spacing:2px;gap:5px}.brand small{font-size:8px;letter-spacing:1.4px}.brand svg{width:35px}.actions .btn{padding:12px;font-size:12px}.actions svg{display:none}.intro{padding:35px 0 24px}.filters{margin-top:22px;gap:22px}h1{font-size:clamp(32px,8.8vw,52px)}.card{padding:18px;height:405px}.card h2{font-size:29px}.photo img{height:42vh}.facts{gap:5px}footer{height:auto;padding:28px 4%}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:16px}.card{height:390px;padding:24px}.card h2{font-size:34px}.detail .btn{flex:auto}.lang select{font-size:12px}.filters{font-size:13px}}
+
+.card{container-type:inline-size}
+.card h2{font-size:min(40px,11.8cqw)}
+.card[href*="downtown"] h2{font-size:min(36px,10.6cqw)}
+.card[href*="downtown"] img{object-position:72% center}
+.card:after{background:linear-gradient(180deg,transparent 25%,#101a211c 40%,#0d191fe6 100%)}
+@media(min-width:1101px){.grid:has(.card:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+@media(max-width:365px){.actions .btn{padding:10px 7px}.brand svg{width:26px}}
+</style>
+<header></header><main></main><footer></footer><dialog></dialog>
+<script>
+const defaults=/*DATA*/null;
+const $=q=>document.querySelector(q), dialog=$('dialog'), url=new URL(location.href)
+const gr=url.searchParams.get('lang')==='el', t=(en,el)=>gr?el:en
+document.documentElement.lang=t('en','el')
+const paths={
+ pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ arrow:'M3 12h17m-7-7 7 7-7 7',up:'M5 19 19 5M6 5h13v13',
+ people:'M12 21v-2a5 5 0 0 0-10 0v2M10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M15 4a3.5 3.5 0 1 1 0 7m0 3q7 0 7 7',
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ size:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 16l8-8'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const logo='<svg viewBox="0 0 64 58"><path d="M17 33a15 15 0 0 1 30 0"/>'+Array.from({length:15},(_,i)=>'<path transform="rotate('+(i*12-84)+' 32 33)" d="M32 14V'+(i%2?7:3)+'"/>').join('')+[35,42,49].map(y=>'<path d="M2 '+y+'q7 -5 15 0t15 0t15 0t15 0"/>').join('')+'</svg>'
+const link=(path,lang=gr)=>'/'+path+(lang?'?lang=el':'')
+const home=link('collection'), current=defaults.find(s=>url.pathname==='/'+s.slug)
+const book=t('Book now','Κράτηση'),about=t('About us','Η ομάδα μας'),contact=t('Contact','Επικοινωνία'),all=t('Our stays','Καταλύματα')
+$('header').innerHTML='<a class="brand" href="'+home+'">'+logo+'<span>GREECE<small>CONFIDENTIAL</small></span></a><nav><a href="'+home+'">'+all+'</a><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button></nav><div class="actions"><label class="lang">'+icon('globe')+'<select aria-label="Language" onchange="location.href=this.value"><option value="'+link(url.pathname.slice(1),false)+'">EN</option><option value="'+link(url.pathname.slice(1),true)+'" '+(gr?'selected':'')+'>EL</option></select></label><button class="btn" onclick="reserve(current)">'+book+' '+icon('up')+'</button></div>'
+$('footer').innerHTML='<span>© Greece Confidential</span><button onclick="info()">'+about+'</button><button onclick="info(true)">'+contact+'</button><a href="tel:+306944468151">+30 694 446 8151</a>'
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const pic=(s,i,w)=>'<img src="'+esc(s.photos[i])+'?w='+w+'&amp;fit=max&amp;auto=format" alt="'+esc(s.name)+' · '+(i+1)+'">'
+const area=s=>'<div class="loc">'+icon('pin')+esc(t(s.area,s.areaEl))+'</div>'
+const stats=s=>icon('people')+s.guests+t(' guests',' άτομα')+'<b>·</b>'+icon('size')+s.size+' m²'
+function popup(html){
+ dialog.innerHTML='<button class="close" aria-label="'+t('Close','Κλείσιμο')+'" onclick="dialog.close()">×</button>'+html
+ if(!dialog.open)dialog.showModal()
+}
+dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()}
+function info(phone=false){
+ popup('<h2>'+(phone?contact:about)+'</h2><p>'+(phone?t('For enquiries about any of our four stays, call our reservations team.','Για πληροφορίες σχετικά με τα τέσσερα καταλύματα, καλέστε την ομάδα κρατήσεων.'):t('Greece Confidential brings together four private homes in Athens and Mykonos. We can help you choose between a stay in the city, a house in Chora or a few days by Ornos Beach.','Η Greece Confidential παρουσιάζει τέσσερα σπίτια στην Αθήνα και τη Μύκονο. Θα σας βοηθήσουμε να επιλέξετε ανάμεσα σε μια διαμονή στην πόλη, ένα σπίτι στη Χώρα ή λίγες ημέρες κοντά στην παραλία του Ορνού.'))+'</p><a class="btn" href="tel:+306944468151">+30 694 446 8151</a><a class="btn alt" href="https://greececonfidential.com/">Greece Confidential ↗</a>')
+}
+function reserve(s){
+ if(!s)return popup('<h2>'+t('Choose your stay','Επιλέξτε κατάλυμα')+'</h2>'+defaults.map((v,i)=>'<button class="choice" onclick="reserve(defaults['+i+'])">'+pic(v,0,180)+esc(v.name)+icon('arrow')+'</button>').join(''))
+ popup('<h2>'+esc(s.name)+'</h2>'+bookingLinks(s))
+}
+function bookingLinks(s){
+ return '<a class="btn" href="https://ibe.channex.io/'+encodeURIComponent(s.direct)+'?lang='+t('en','el')+'" target="_blank" rel="noopener">'+t('Book direct','Απευθείας κράτηση')+icon('up')+'</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.booking.com/hotel/gr/'+encodeURIComponent(s.booking)+'.'+t('en-gb','el')+'.html">Booking.com '+icon('up')+'</a>'
+}
+function filter(n){
+ document.querySelectorAll('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ $('.grid').innerHTML=defaults.map((s,i)=>{
+ if(n&&n!==(i<2?1:2))return ''
+ const title=esc(s.name).split(' '),split=i===3?1:2
+ return '<a class="card" href="'+link(s.slug)+'">'+pic(s,0,1100)+area(s)+'<h2>'+title.slice(0,split).join(' ')+'<br>'+title.slice(split).join(' ')+'</h2><div class="facts">'+stats(s)+'<span class="circle">'+icon('arrow')+'</span></div></a>'
+ }).join('')
+}
+let index=0
+function show(i){
+ const s=current
+ index=(i+s.photos.length)%s.photos.length
+ $('.photo img').outerHTML=pic(s,index,1600)
+ document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
+}
+if(current){
+ const s=current
+ document.title=s.name+' | Greece Confidential'
+ $('main').innerHTML='<a class="back" href="'+home+'">← '+t('All stays','Όλα τα καταλύματα')+'</a><section class="detail"><div><div class="photo">'+pic(s,0,1600)+'<button aria-label="Previous" onclick="show(index-1)">←</button><button aria-label="Next" onclick="show(index+1)">→</button></div><div class="thumbs">'+s.photos.map((_,i)=>'<button onclick="show('+i+')" aria-pressed="'+(i===0)+'">'+pic(s,i,180)+'</button>').join('')+'</div></div><article>'+area(s)+'<h1>'+esc(s.name)+'</h1><div class="facts">'+stats(s)+'<b>·</b>'+s.rooms+t(s.rooms===1?' bedroom':' bedrooms',s.rooms===1?' υπνοδωμάτιο':' υπνοδωμάτια')+'</div><p>'+esc(t(s.description,s.descriptionEl))+'</p><p>Wi-Fi · '+t('Air conditioning · Kitchen','Κλιματισμός · Κουζίνα')+'</p><div class="row">'+bookingLinks(s)+'</div></article></section>'
+ document.onkeydown=e=>{if(!dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))}
+}else{
+ $('main').innerHTML='<div class="intro"><h1>'+t('The <i>Loom</i> Collection','Η συλλογή <i>Loom</i>')+'</h1><div class="filters">'+[t('All stays','Όλα'),t('Mykonos','Μύκονος'),t('Athens','Αθήνα')].map((x,i)=>'<button onclick="filter('+i+')">'+x+'</button>').join('')+'</div></div><div class="grid"></div>'
+ filter(0)
+}
+</script></html>
